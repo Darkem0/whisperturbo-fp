@@ -155,15 +155,19 @@ model-index:
 
 # WhisperTurbo-FP · A drop-in Turkish upgrade for OpenAI Whisper Large-v3 Turbo
 
+**When speed matters, make WhisperTurbo-FP your choice for Turkish speech recognition, from production pipelines to your home computer.**
+
+**Hızın önemli olduğu her yerde, üretim hattınızdan evdeki bilgisayarınıza kadar Türkçe konuşma tanıma tercihiniz WhisperTurbo-FP olsun.**
+
 WhisperTurbo-FP is Emre Aslan’s Turkish fine-tune of [OpenAI Whisper Large-v3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo). It keeps Turbo’s **809M parameters, 32 encoder layers and 4 decoder layers**. In Transformers, set both the model ID and the processor ID to `darkem0/whisperturbo-fp`. Local transcription costs **$0/min in API fees**. Compute and electricity costs still apply.
 
-[Showcase Space](https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo) · [Turkish ASR Leaderboard](https://huggingface.co/spaces/darkem0/turkish-asr-leaderboard) · [FP Collection](https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233)
+[Run it locally](#quick-start) · [Connect an app](#integrations) · [Listen to the sample and browse benchmarks](https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo) · [FP Collection](https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233)
 
 - **54.5% lower word error rate** on [MediaSpeech](evidence/paired-bootstrap-10k.json) (16.04% → 7.30%) and **56.4% lower** on [μ-Bench TR-v7](evidence/mubench-846.json) (41.95% → 18.30%) relative to base Turbo.
 - **#1 by WER** on [FLEURS-TR Fixed](evidence/fleurs-tr-fixed.json) (3.23%, nine open models) and [RTT Multi-Party](evidence/rtt-holdout-456.json) (32.85%, four public models).
 - **553.78× real time** on one [RTX 5070 Ti](evidence/throughput-5070ti.json). At their best recorded batch settings, FP processed **2.8×** as much audio per second as 1.55B Whisper Large-v3, with roughly half the peak VRAM (3.14 vs 5.98 GiB).
 
-[Quick start](#quick-start) · [GPU speed](#gpu-speed) · [Benchmarks](#benchmarks) · [Prebuilt formats](#prebuilt-formats) · [Integrations](#integrations) · [Türkçe](docs/index.html)
+[GPU speed](#gpu-speed) · [Benchmarks](#benchmarks) · [Prebuilt formats](#prebuilt-formats) · [Turkish ASR Leaderboard](https://huggingface.co/spaces/darkem0/turkish-asr-leaderboard) · [Türkçe](https://darkem0.github.io/whisperturbo-fp/)
 
 ![Drop-In Turkish Upgrade Over OpenAI Whisper Large-v3 Turbo](assets/benchmark-whisper-upgrade.png)
 
@@ -171,7 +175,7 @@ The upgrade and frontier charts use the [paired FLEURS baseline](evidence/paired
 
 ## Quick start
 
-Use the [Python package](https://github.com/Darkem0/whisperturbo-fp) with Python 3.10+ and Git. This [sample](sample_tr.wav) runs with five beams. The speed test uses one.
+Use the [Python package](https://github.com/Darkem0/whisperturbo-fp) with Python 3.10+ and Git. This [sample](https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/sample_tr.wav) runs with five beams. The speed test uses one. The GitHub CLI switches to long-form transcription for recordings longer than 30 seconds.
 
 ```bash
 python -m pip install git+https://github.com/Darkem0/whisperturbo-fp.git
@@ -236,6 +240,8 @@ The JSON also contains higher batches and static-cache tests. [Earlier baseline 
 </details>
 
 ## Benchmarks
+
+These are project-reported results for the `whisperturbo-fp-v48-mb-s0800` release. Each table identifies its test split and scoring method. The release manifest links the results to the model by the FP16 weights’ SHA-256. [Release manifest](release.json) · [Weight hashes](evidence/weight-sha256.txt)
 
 ### μ-Bench Turkish · 846 phone clips
 
@@ -444,7 +450,7 @@ Turbo keeps the 32-layer encoder and uses four decoder layers. Each generated to
 | `formats/ct2-int8` | INT8 · CPU | 814 MB | [CPU int8 · 3.981 s](evidence/ct2-int8-smoke.json) |
 | `formats/ggml/ggml-model.bin` | GGML · whisper.cpp | 1.62 GB | [CPU · 7.647 s](evidence/ggml-smoke.json) |
 
-The [weight manifest](evidence/weight-sha256.txt) lists five paths. Both INT8 entries have the same SHA-256. Select `int8_float16` on supported NVIDIA GPUs. All four conversion checks ran on **CPU** and matched the [sample transcript](sample_tr.txt). They measure one clip. The GPU throughput benchmark used Transformers.
+The [weight manifest](evidence/weight-sha256.txt) lists five paths. Both INT8 entries have the same SHA-256. Select `int8_float16` on supported NVIDIA GPUs. All four conversion checks ran on **CPU** and matched the [sample transcript](https://huggingface.co/darkem0/whisperturbo-fp/blob/main/sample_tr.txt). They measure one clip. The GPU throughput benchmark used Transformers.
 
 ### Export recipes
 
@@ -460,7 +466,7 @@ Prepare `model/` as shown below and install the [target dependencies](integratio
 
 ## Integrations
 
-Choose from 19 setup examples for open-source tools and app clients. Unzip the [integration kit](downloads/whisperturbo-fp-one-click.zip) into a new directory and run the examples from there. The ZIP includes `demo/sample_tr.wav`, scripts and app settings. Weights are separate. Use isolated Python environments for different runtimes. The format table identifies the configurations tested for this release.
+Choose from 19 setup examples for open-source tools and app clients. Unzip the [integration kit](https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/downloads/whisperturbo-fp-one-click.zip) into a new directory and run the examples from there. The ZIP includes `demo/sample_tr.wav`, scripts and app settings. Weights are separate. Use isolated Python environments for different runtimes. The format table identifies the configurations tested for this release.
 
 ### Prepare the weights
 
@@ -616,7 +622,14 @@ curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/v
 
 ### Desktop apps and assistants
 
-For HTTP clients, start the Docker service above. The local model ID is `whisper-large-v3-turbo-turkish`.
+<details>
+<summary>OpenWhisper · add a local CTranslate2 model</summary>
+
+In **Settings → Models & storage → Models & engines**, choose **Add custom → Whisper model (CTranslate2)**. Enter `darkem0/whisperturbo-fp` as the Hugging Face repository and `formats/ct2-fp16` as the subfolder. For a smaller CPU download, use `formats/ct2-int8`. Add the selected model, then choose it for dictation and set the language to Turkish. The published files passed the CTranslate2 sample check. [OpenWhisper documentation](https://openwhisper.app/docs/choosing-a-model/) · [Model files](https://huggingface.co/darkem0/whisperturbo-fp/tree/main/formats)
+
+</details>
+
+For HTTP clients, start the Docker service above. The local server exposes the model as `whisper-large-v3-turbo-turkish`. Hugging Face downloads use `darkem0/whisperturbo-fp`.
 
 <details>
 <summary>OpenWhispr</summary>

@@ -58,8 +58,15 @@ class WhisperTurboFP:
             g = math.gcd(TARGET_SR, int(sr))
             wave = resample_poly(wave, TARGET_SR // g, int(sr) // g).astype(np.float32)
 
-        feats = self.processor.feature_extractor(
-            [wave], sampling_rate=TARGET_SR, return_tensors="pt", return_attention_mask=True
+        extractor = self.processor.feature_extractor
+        long_form = len(wave) > extractor.n_samples
+        feats = extractor(
+            [wave],
+            sampling_rate=TARGET_SR,
+            return_tensors="pt",
+            return_attention_mask=True,
+            truncation=not long_form,
+            padding="longest" if long_form else "max_length",
         )
         out = self.model.generate(
             input_features=feats.input_features.to(self.device, dtype=self.dtype),
@@ -70,7 +77,15 @@ class WhisperTurboFP:
             do_sample=False,
             length_penalty=length_penalty,
             max_new_tokens=max_new_tokens,
+            return_timestamps=True if long_form else None,
+            return_segments=long_form,
         )
+        if long_form:
+            segments = out["segments"][0]
+            texts = self.processor.tokenizer.batch_decode(
+                [segment["tokens"] for segment in segments], skip_special_tokens=True
+            )
+            return " ".join(text.strip() for text in texts if text.strip())
         return self.processor.tokenizer.batch_decode(out, skip_special_tokens=True)[0].strip()
 
 

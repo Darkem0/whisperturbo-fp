@@ -8,9 +8,11 @@
   <meta name="author" content="Emre Aslan">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
+  <link rel="canonical" href="https://darkem0.github.io/whisperturbo-fp/">
+  <meta property="og:url" content="https://darkem0.github.io/whisperturbo-fp/">
   <meta property="og:title" content="WhisperTurbo-FP · OpenAI Whisper Large-v3 Turbo için Türkçe yükseltme">
   <meta property="og:description" content="Türkçe bir kaydı dinleyin, hata oranlarını karşılaştırın ve modeli kendi uygulamanızda çalıştırın.">
-  <meta property="og:image" content="https://huggingface.co/darkem0/whisperturbo-fp/resolve/maassets/banner_dark.png">
+  <meta property="og:image" content="https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/assets/banner_dark.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="540">
   <meta property="og:image:alt" content="WhisperTurbo-FP Türkçe konuşma tanıma modeli ve RTX 5070 Ti üzerinde toplu işlem sonuçları">
@@ -146,6 +148,7 @@
           <div class="kicker">WhisperTurbo-FP &nbsp; / &nbsp; Apache-2.0</div>
           <h1>Whisper Large-v3 Turbo’yu Türkçe için yükseltin</h1>
           <p class="lead">WhisperTurbo-FP, OpenAI Whisper Large-v3 Turbo’ya göre kelime hata oranını MediaSpeech’te <strong>%54,5</strong>, μ-Bench TR-v7’de <strong>%56,4</strong> düşürdü.</p>
+          <p><strong>Hızın önemli olduğu her yerde, üretim hattınızdan evdeki bilgisayarınıza kadar Türkçe konuşma tanıma tercihiniz WhisperTurbo-FP olsun.</strong></p>
           <p>Transformers’ta model ve işlemci kimliğini <code>darkem0/whisperturbo-fp</code> olarak değiştirin. Aynı 809 milyon parametreli mimariyle dikte, altyazı ve toplu ses çözümlemeye devam edin. Yerel kullanımda API ücreti yoktur. Donanım ve elektrik giderleri size aittir.</p>
           <div class="actions">
             <a class="button primary" href="#quickstart">Modeli çalıştır</a>
@@ -155,17 +158,17 @@
         <section class="sample card" aria-labelledby="sample">
           <h2 id="sample">Türkçe ses örneği</h2>
           <audio controls preload="metadata" aria-labelledby="sample" aria-describedby="transcript">
-            <source src="../sample_tr.wav" type="audio/wav">
-            <a href="../sample_tr.wav">Ses kaydını indir</a>
+            <source src="sample_tr.wav" type="audio/wav">
+            <a href="sample_tr.wav">Ses kaydını indir</a>
           </audio>
           <blockquote id="transcript">Yapıları kazıyarak ya da duvar yazısı yazarak onlara saygısızlık etmeyin.</blockquote>
           <p class="note">Önceden kaydedilmiş bu örneğin metni, dört CPU kontrolünde de model çıktısıyla birebir eşleşti.</p>
-          <a href="../sample_tr.wav" download>WAV dosyasını indir</a> · <a href="../SAMPLE_ATTRIBUTION.md">Kaynak ve lisans</a>
+          <a href="sample_tr.wav" download>WAV dosyasını indir</a> · <a href="SAMPLE_ATTRIBUTION.md">Kaynak ve lisans</a>
         </section>
       </div>
 
 <div class="resources">
-<p><a href="https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo">Showcase Space · Demoyu açın</a> · <a href="https://huggingface.co/spaces/darkem0/turkish-asr-leaderboard">Turkish ASR Leaderboard</a> · <a href="https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233">FP Collection</a></p>
+<p><a href="https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo">Örnek sesi ve benchmarkları inceleyin</a> · <a href="https://huggingface.co/spaces/darkem0/turkish-asr-leaderboard">Turkish ASR Leaderboard</a> · <a href="https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233">FP Collection</a></p>
 </div>
 <div class="metrics">
   <div><strong>%3,23</strong>FLEURS-TR Fixed<span>WER · 9 açık model arasında birinci</span></div>
@@ -507,7 +510,7 @@
 <section aria-labelledby="quickstart">
 <div class="kicker">04 &nbsp; / &nbsp; Türkçe ses örneği</div>
 <h2 id="quickstart">Hızlı başlangıç</h2>
-<p>Git ve Python 3.10 veya üzeriyle <a href="https://github.com/Darkem0/whisperturbo-fp">paketi</a> kurup <a href="../sample_tr.wav">örnek kaydı</a> yazıya dökün. Komut beş ışın kullanır. Hız testinde tek ışın kullanıldı. <a href="../quickstart.py">Bağımsız Transformers betiğini</a> de kullanabilirsiniz.</p>
+<p>Git ve Python 3.10 veya üzeriyle <a href="https://github.com/Darkem0/whisperturbo-fp">paketi</a> kurup <a href="sample_tr.wav">örnek kaydı</a> yazıya dökün. Komut beş ışın kullanır. Hız testinde tek ışın kullanıldı. <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/quickstart.py">Bağımsız Transformers betiğini</a> de kullanabilirsiniz.</p>
 <pre><code id="commands" class="language-bash">python -m pip install git+https://github.com/Darkem0/whisperturbo-fp.git
 curl -fsSL https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/sample_tr.wav -o sample_tr.wav
 whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp
@@ -538,9 +541,9 @@ whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp
 </tbody>
 </table>
 </div>
-<p><a href="evidence/weight-sha256.txt">SHA-256 listesinde</a> iki INT8 dosyasının özeti aynı. Uyumlu NVIDIA GPU’larda <code>int8_float16</code> seçin. Dönüştürülen dört sürüm de <strong>CPU’da</strong> <a href="../sample_tr.txt">örnek kayıtla</a> doğrulandı. Tablodaki CPU süreleri tek kayda ait. GPU hız testi Transformers ile yapıldı.</p>
+<p><a href="evidence/weight-sha256.txt">SHA-256 listesinde</a> iki INT8 dosyasının özeti aynı. Uyumlu NVIDIA GPU’larda <code>int8_float16</code> seçin. Dönüştürülen dört sürüm de <strong>CPU’da</strong> <a href="https://huggingface.co/darkem0/whisperturbo-fp/blob/main/sample_tr.txt">örnek kayıtla</a> doğrulandı. Tablodaki CPU süreleri tek kayda ait. GPU hız testi Transformers ile yapıldı.</p>
 <h3>Dışa aktarma betikleri</h3>
-<p>Aşağıda anlatıldığı gibi <code>model/</code> klasörünü hazırlayın ve <a href="../integration-kit/formats/README.md">gerekli araçları</a> kurun. <code>integration-kit/formats/recipes/</code> altındaki betikler bu beş biçimi yerel olarak oluşturur.</p>
+<p>Aşağıda anlatıldığı gibi <code>model/</code> klasörünü hazırlayın ve <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/formats/README.md">gerekli araçları</a> kurun. <code>integration-kit/formats/recipes/</code> altındaki betikler bu beş biçimi yerel olarak oluşturur.</p>
 <div class="scroll" role="region" aria-label="Dönüşüm için hedefinize uygun komutu seçin" tabindex="0">
 <table class="formats">
 <caption>Dönüşüm için hedefinize uygun komutu seçin</caption>
@@ -552,11 +555,11 @@ whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp
 </tr>
 </thead>
 <tbody>
-<tr><th scope="row">ONNX</th><td><a href="../integration-kit/formats/recipes/export-onnx.sh">export-onnx.sh</a></td><td><code>bash formats/recipes/export-onnx.sh</code></td></tr>
-<tr><th scope="row">WebGPU / Transformers.js</th><td><a href="../integration-kit/formats/recipes/export-webgpu.sh">export-webgpu.sh</a></td><td><code>bash formats/recipes/export-webgpu.sh</code></td></tr>
-<tr><th scope="row">Apple MLX</th><td><a href="../integration-kit/formats/recipes/convert-mlx.sh">convert-mlx.sh</a></td><td><code>bash formats/recipes/convert-mlx.sh model formats/mlx-fp16 /path/to/mlx-examples</code></td></tr>
-<tr><th scope="row">WhisperKit / Core ML</th><td><a href="../integration-kit/formats/recipes/convert-whisperkit.sh">convert-whisperkit.sh</a></td><td><code>bash formats/recipes/convert-whisperkit.sh model formats/whisperkit</code></td></tr>
-<tr><th scope="row">OpenVINO</th><td><a href="../integration-kit/formats/recipes/export-openvino.sh">export-openvino.sh</a></td><td><code>bash formats/recipes/export-openvino.sh</code></td></tr>
+<tr><th scope="row">ONNX</th><td><a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/formats/recipes/export-onnx.sh">export-onnx.sh</a></td><td><code>bash formats/recipes/export-onnx.sh</code></td></tr>
+<tr><th scope="row">WebGPU / Transformers.js</th><td><a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/formats/recipes/export-webgpu.sh">export-webgpu.sh</a></td><td><code>bash formats/recipes/export-webgpu.sh</code></td></tr>
+<tr><th scope="row">Apple MLX</th><td><a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/formats/recipes/convert-mlx.sh">convert-mlx.sh</a></td><td><code>bash formats/recipes/convert-mlx.sh model formats/mlx-fp16 /path/to/mlx-examples</code></td></tr>
+<tr><th scope="row">WhisperKit / Core ML</th><td><a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/formats/recipes/convert-whisperkit.sh">convert-whisperkit.sh</a></td><td><code>bash formats/recipes/convert-whisperkit.sh model formats/whisperkit</code></td></tr>
+<tr><th scope="row">OpenVINO</th><td><a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/formats/recipes/export-openvino.sh">export-openvino.sh</a></td><td><code>bash formats/recipes/export-openvino.sh</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -582,7 +585,7 @@ whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp
 <div class="kicker">06 &nbsp; / &nbsp; Yerel kullanım</div>
 <h2 id="integrations">Uygulama entegrasyonları</h2>
 <p class="lead">19 kurulum örneğinden ihtiyacınıza uygun olanı açıp komutları kopyalayın.</p>
-<p><a href="../downloads/whisperturbo-fp-one-click.zip">Entegrasyon paketini</a> yeni bir klasöre çıkarın ve örnekleri bu klasörden çalıştırın. ZIP dosyasında <code>demo/sample_tr.wav</code>, betikler ve uygulama ayarları var. Ağırlıkları ayrıca indirin. Farklı çalışma ortamları için ayrı Python ortamları kullanın. Ölçüm yapılan seçenekler yukarıdaki tabloda yer alıyor.</p>
+<p><a href="https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/downloads/whisperturbo-fp-one-click.zip">Entegrasyon paketini</a> yeni bir klasöre çıkarın ve örnekleri bu klasörden çalıştırın. ZIP dosyasında <code>demo/sample_tr.wav</code>, betikler ve uygulama ayarları var. Ağırlıkları ayrıca indirin. Farklı çalışma ortamları için ayrı Python ortamları kullanın. Ölçüm yapılan seçenekler yukarıdaki tabloda yer alıyor.</p>
 <h3>Ağırlıkları hazırlayın</h3>
 <p>Yerel zaman damgaları, Docker ve dışa aktarma betikleri için Transformers dosyalarını indirin.</p>
 <pre><code class="language-bash">python -m pip install -U huggingface_hub
@@ -611,7 +614,7 @@ print(asr.transcribe(&quot;demo/sample_tr.wav&quot;))
 </details>
 <details>
 <summary>Python · yerel zaman damgaları</summary>
-<p>FFmpeg kurun. <a href="../integration-kit/scripts/transcribe.py">Yerel betik</a> zaman damgalı JSON üretir.</p>
+<p>FFmpeg kurun. <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/scripts/transcribe.py">Yerel betik</a> zaman damgalı JSON üretir.</p>
 <pre><code class="language-bash">python -m pip install torch transformers==4.57.6 faster-whisper==1.2.1
 python scripts/transcribe.py demo/sample_tr.wav --timestamps
 </code></pre>
@@ -673,7 +676,7 @@ python docs/integrations/whisperx-diarize.py demo/sample_tr.wav --align --diariz
 </details>
 <details>
 <summary>Docker · OpenAI uyumlu API</summary>
-<p>Önce 8000 numaralı portu boşaltın. <a href="../integration-kit/deploy/server.py">CPU sunucusu</a> modeli <code>model/</code> dizininden okur ve en fazla 50 MiB boyutunda Türkçe kayıt kabul eder.</p>
+<p>Önce 8000 numaralı portu boşaltın. <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/deploy/server.py">CPU sunucusu</a> modeli <code>model/</code> dizininden okur ve en fazla 50 MiB boyutunda Türkçe kayıt kabul eder.</p>
 <pre><code class="language-bash">docker compose -f deploy/compose.yml up --build -d
 curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/v1/audio/transcriptions \
   -F file=@demo/sample_tr.wav -F model=whisper-large-v3-turbo-turkish -F language=tr
@@ -700,7 +703,7 @@ Language = Turkish
 </details>
 <details>
 <summary>Obsidian Voice Notes</summary>
-<p><code>VAULT</code> için kasa yolunu girin. Komut <a href="../integration-kit/obsidian-whisperturbo-fp/main.js">eklentiyi</a> Docker model kimliğiyle yeni bir klasöre kurar. Topluluk eklentilerinden etkinleştirin. Kaydı başlatıp durdurmak için mikrofonu kullanın.</p>
+<p><code>VAULT</code> için kasa yolunu girin. Komut <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/obsidian-whisperturbo-fp/main.js">eklentiyi</a> Docker model kimliğiyle yeni bir klasöre kurar. Topluluk eklentilerinden etkinleştirin. Kaydı başlatıp durdurmak için mikrofonu kullanın.</p>
 <pre><code class="language-bash">VAULT=&quot;/path/to/vault&quot;
 plugin=obsidian-whisperturbo-fp
 dest=&quot;$VAULT/.obsidian/plugins/$plugin&quot;
@@ -762,7 +765,7 @@ Task = Transcribe
 <h3>Ses işleme ve API istemcileri</h3>
 <details>
 <summary>LiveKit</summary>
-<p>LiveKit çalışanı başladıktan sonra kullanın. <a href="../integration-kit/docs/integrations/livekit-agent-tr.py">Bağdaştırıcı</a> her konuşma sırasını ayrı gönderir.</p>
+<p>LiveKit çalışanı başladıktan sonra kullanın. <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/docs/integrations/livekit-agent-tr.py">Bağdaştırıcı</a> her konuşma sırasını ayrı gönderir.</p>
 <pre><code class="language-bash">python -m pip install 'livekit-agents[openai,silero]'
 </code></pre>
 <pre><code class="language-python">from livekit.plugins import openai
@@ -784,7 +787,7 @@ session = AgentSession(stt=build_turkish_stt(), vad=silero.VAD.load())
 </details>
 <details>
 <summary>Pipecat</summary>
-<p><code>stt</code> bileşenini konuşma algılayıcısından sonra ekleyin. <a href="../integration-kit/docs/integrations/pipecat-whisper-tr.py">Bağdaştırıcı</a> her konuşma sırasını ayrı gönderir.</p>
+<p><code>stt</code> bileşenini konuşma algılayıcısından sonra ekleyin. <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/docs/integrations/pipecat-whisper-tr.py">Bağdaştırıcı</a> her konuşma sırasını ayrı gönderir.</p>
 <pre><code class="language-bash">python -m pip install 'pipecat-ai[openai]'
 </code></pre>
 <pre><code class="language-python">from pipecat.services.openai.stt import OpenAISTTService
@@ -813,7 +816,7 @@ AUDIO_STT_MODEL=whisper-large-v3-turbo-turkish
 </details>
 <details>
 <summary>Node.js · OpenAI SDK</summary>
-<p><code>transcribe.mjs</code> olarak kaydedip <code>node transcribe.mjs</code> çalıştırın. <a href="../integration-kit/docs/integrations/nodejs-openai-sdk.mjs">Paketteki örnek</a> doğrudan fetch kullanır.</p>
+<p><code>transcribe.mjs</code> olarak kaydedip <code>node transcribe.mjs</code> çalıştırın. <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/docs/integrations/nodejs-openai-sdk.mjs">Paketteki örnek</a> doğrudan fetch kullanır.</p>
 <pre><code class="language-bash">npm install openai
 </code></pre>
 <pre><code class="language-js">import OpenAI from &quot;openai&quot;;
@@ -829,7 +832,7 @@ console.log(result.text);
 </details>
 <details>
 <summary>C# · OpenAI SDK</summary>
-<p>Aşağıdaki kodu <code>SttClient/Program.cs</code> dosyasına kaydedin. Paket kökünde <code>dotnet run --project SttClient</code> çalıştırın. <a href="../integration-kit/docs/integrations/Program.cs">Paketteki örnek</a> HttpClient kullanır.</p>
+<p>Aşağıdaki kodu <code>SttClient/Program.cs</code> dosyasına kaydedin. Paket kökünde <code>dotnet run --project SttClient</code> çalıştırın. <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/integration-kit/docs/integrations/Program.cs">Paketteki örnek</a> HttpClient kullanır.</p>
 <pre><code class="language-bash">dotnet new console -o SttClient
 dotnet add SttClient package OpenAI
 </code></pre>
@@ -859,7 +862,7 @@ Console.WriteLine(result.Text);
     </main>
 
     <footer class="bar">
-      <span><a href="../release.json">WhisperTurbo-FP</a> · <a href="../LICENSE">Apache-2.0</a> · <a href="https://www.linkedin.com/in/emre-aslan-626584223/">Emre Aslan</a></span>
+      <span><a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/release.json">WhisperTurbo-FP</a> · <a href="https://github.com/Darkem0/whisperturbo-fp/blob/main/LICENSE">Apache-2.0</a> · <a href="https://www.linkedin.com/in/emre-aslan-626584223/">Emre Aslan</a></span>
       <a href="#top">Başa dön</a>
     </footer>
   </div>

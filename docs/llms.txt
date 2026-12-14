@@ -1,0 +1,19 @@
+# WhisperTurbo-FP · Turkish speech recognition
+
+> When speed matters, make WhisperTurbo-FP your choice for Turkish speech recognition, from production pipelines to your home computer.
+
+WhisperTurbo-FP fine-tunes OpenAI Whisper Large-v3 Turbo for Turkish (809M parameters, 32 encoder layers, 4 decoder layers). The public model ID for Transformers is `darkem0/whisperturbo-fp`. The released checkpoint is `whisperturbo-fp-v48-mb-s0800` and the model card declares Apache-2.0.
+
+## Run locally
+
+- [Model card and quick start](https://huggingface.co/darkem0/whisperturbo-fp#quick-start): Install the Python CLI from GitHub, download the provided WAV and run `whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp`.
+- [Published model formats](https://huggingface.co/darkem0/whisperturbo-fp#prebuilt-formats): Transformers FP16 Safetensors, CTranslate2 FP16 and INT8 variants, and whisper.cpp GGML. ONNX, WebGPU and MLX have local conversion recipes.
+- [Apps, Docker and MCP examples](https://huggingface.co/darkem0/whisperturbo-fp#integrations): The local Docker endpoint accepts multipart `POST /v1/audio/transcriptions` with `file`, `model=whisper-large-v3-turbo-turkish` and `language=tr`. A JSON response includes `text`.
+- [Sample and Turkish guide](https://darkem0.github.io/whisperturbo-fp/): Play the provided recording, see the reference transcript or read the setup guide.
+
+## Measurements
+
+- [FP16 weights and checkpoint metadata](https://github.com/Darkem0/whisperturbo-fp/blob/main/release.json)
+- [Benchmark tables and scoring methods](https://huggingface.co/darkem0/whisperturbo-fp#benchmarks): Project-reported 3.23% WER on FLEURS-TR Fixed (743 clips). See the table for comparisons and the paired uncertainty.
+- [RTX 5070 Ti throughput measurements](https://huggingface.co/darkem0/whisperturbo-fp/blob/main/evidence/throughput-5070ti.json): 553.78× real time peak in the FP16 batch sweep. Live latency depends on the deployment.
+- [Evaluation and format evidence](https://github.com/Darkem0/whisperturbo-fp/tree/main/evidence) · [Source code](https://github.com/Darkem0/whisperturbo-fp)
