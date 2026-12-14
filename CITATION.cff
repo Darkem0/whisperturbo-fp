@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use WhisperTurbo-FP, please cite it as below."
+title: "WhisperTurbo-FP: Fast & Performance Turkish Speech Recognition"
+authors:
+  - family-names: "Aslan"
+    given-names: "Emre"
+license: Apache-2.0
+url: "https://huggingface.co/darkem0/whisperturbo-fp"
+date-released: "2026-12-14"

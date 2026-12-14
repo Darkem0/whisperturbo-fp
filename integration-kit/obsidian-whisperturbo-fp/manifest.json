@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-whisperturbo-fp",
+  "name": "WhisperTurbo-FP Turkish Voice Notes",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Record voice notes in Obsidian and transcribe Turkish speech locally via WhisperTurbo-FP (OpenAI-compatible server).",
+  "author": "Emre Aslan",
+  "authorUrl": "https://huggingface.co/darkem0/whisperturbo-fp",
+  "isDesktopOnly": false
+}

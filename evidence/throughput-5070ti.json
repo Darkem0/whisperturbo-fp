@@ -1,0 +1,36 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "seconds": 540.0,
+  "precision": "fp16",
+  "attn": "sdpa",
+  "beam": 1,
+  "profiles": [
+    {
+      "batch": 8,
+      "elapsed_s": [
+        1.1902347079994797,
+        1.1908634379979048,
+        1.2055733800007147
+      ],
+      "median_s": 1.1909,
+      "rtfx": 453.45,
+      "output_words": 580,
+      "peak_vram_mib": 1942.11
+    },
+    {
+      "batch": 12,
+      "elapsed_s": [
+        1.098934420999285,
+        1.0923898060027568,
+        1.0950457510007254
+      ],
+      "median_s": 1.095,
+      "rtfx": 493.13,
+      "output_words": 580,
+      "peak_vram_mib": 2121.19
+    }
+  ],
+  "scope": "warm; feature extraction + GPU inference on 18x30s Turkish speech chunks; median of 3 runs",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0"
+}

@@ -1,0 +1,4 @@
+Whisper Large-v3 Turbo Turkish V41
+Based on OpenAI Whisper Large-v3 Turbo. The original MIT notice is
+included in OPENAI-MIT-LICENSE.txt. Turkish fine-tune by Emre Aslan.
+See SAMPLE_ATTRIBUTION.md for the sample audio.

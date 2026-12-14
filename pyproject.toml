@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisperturbo-fp"
+version = "0.1.0"
+description = "Fast & accurate Turkish Whisper Large-v3 Turbo ASR (WhisperTurbo-FP)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "Emre Aslan"}
+]
+dependencies = [
+  "torch>=2.1.0",
+  "transformers>=4.45.0",
+  "soundfile>=0.12.1",
+  "scipy>=1.11.0",
+  "numpy>=1.24.0",
+]
+
+[project.scripts]
+whisperturbo-fp = "whisperturbo_fp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["whisperturbo_fp*"]

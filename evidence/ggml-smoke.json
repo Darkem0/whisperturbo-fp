@@ -1,0 +1,8 @@
+{
+  "format": "ggml",
+  "runtime": "whisper.cpp CPU",
+  "sample_text": "Yapıları kazıyarak ya da duvar yazısı yazarak onlara saygısızlık etmeyin.",
+  "elapsed_s": 7.647,
+  "size_bytes": 1624555275,
+  "sha256": "c5df680511d8c56c7e6b023b7dab01bbcc21b79f52ce71b3e11a835d094347af"
+}

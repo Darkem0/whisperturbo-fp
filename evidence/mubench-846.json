@@ -1,0 +1,47 @@
+{
+  "benchmark": "sierra-research/mu-bench (tr-TR, n=846)",
+  "note": "Evaluated with both balbal-normalizer metrics_v2 and tr_benchmark_v7 on the identical 846 clips.",
+  "balbal_metrics_v2": {
+    "erayyapagci/balbal-v2-manas": {
+      "wer": 8.55,
+      "cer": 4.56,
+      "word_errors": 578,
+      "ref_words": 6759
+    },
+    "erayyapagci/balbal-v2": {
+      "wer": 9.53,
+      "cer": 5.05,
+      "word_errors": 644,
+      "ref_words": 6761
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "wer": 9.73,
+      "cer": 4.71,
+      "word_errors": 657,
+      "ref_words": 6751
+    },
+    "darkem0/whisperturbo-fp": {
+      "wer": 10.05,
+      "cer": 4.86,
+      "word_errors": 677,
+      "ref_words": 6736
+    }
+  },
+  "tr_benchmark_v7": {
+    "darkem0/whisperturbo-fp": {
+      "wer": 18.3
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "wer": 18.51
+    },
+    "erayyapagci/balbal-v2": {
+      "wer": 19.58
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "wer": 31.16
+    },
+    "openai/whisper-large-v3-turbo (raw)": {
+      "wer": 41.95
+    }
+  }
+}

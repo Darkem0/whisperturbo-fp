@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhisperTurbo-FP · Türkçe ses tanıma | Whisper Large-v3 Turbo</title>
+  <meta name="description" content="WhisperTurbo-FP ile Türkçe konuşmayı metne dönüştürün. FLEURS-TR Fixed’te %3,23 kelime hata oranı. Örnek ses, hız ölçümleri ve dört model formatı.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="WhisperTurbo-FP · Fast &amp; Performance Turkish Whisper Large-v3 Turbo">
+  <meta property="og:description" content="Türkçe ses tanıma için Whisper Large-v3 Turbo. Örnek kaydı dinleyin, hata oranlarını ve toplu işlem hızını karşılaştırın.">
+  <meta property="og:image" content="https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/assets/benchmark-multidomain.png">
+  <meta property="og:image:alt" content="Dört modelin FLEURS, MediaSpeech ve μ-Bench kelime hata oranları">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1320;
+      --card: #111e31;
+      --ink: #f1f5f9;
+      --muted: #bccada;
+      --mint: #65e4cc;
+      --rule: #324660;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 76% 0, #123337 0, transparent 38rem), var(--bg);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    .wrap { max-width: 72rem; margin: auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+    a { color: var(--mint); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .15em; }
+    :focus-visible { outline: 3px solid #ffd580; outline-offset: 4px; }
+    [id] { scroll-margin-block-start: 1.2rem; }
+    .skip { position: absolute; top: .5rem; left: .5rem; padding: .7rem; background: var(--bg); transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .bar, nav, .actions, .brand { display: flex; gap: .5rem 1.25rem; align-items: center; flex-wrap: wrap; }
+    .bar { justify-content: space-between; padding: 1.25rem 0; }
+    header { border-bottom: 1px solid var(--rule); }
+    .brand, nav a, .button { text-decoration: none; font-weight: 650; }
+    nav a { display: inline-block; padding: .45rem 0; color: var(--ink); font-size: .93rem; }
+    nav a:hover, .brand:hover { text-decoration: underline; }
+    .brand { color: var(--ink); gap: .65rem; }
+    .badge { color: #06201a; background: var(--mint); padding: .2rem .55rem; border-radius: .45rem; font-weight: 850; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 2rem; padding: clamp(2rem, 5vw, 4rem) 0 2rem; }
+    .hero > *, .bar > *, .actions > * { min-width: 0; }
+    .kicker { color: var(--mint); font-weight: 700; letter-spacing: .065em; font-size: .85rem; margin: 0 0 .65rem; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 7.6vw, 3.45rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 3rem 0 1rem; }
+    h3 { margin: 2rem 0 .7rem; font-size: 1.25rem; }
+    p { margin: .75rem 0 1rem; max-width: 78ch; color: var(--muted); }
+    strong { color: var(--ink); }
+    .lead { font-size: 1.1rem; }
+    .actions { gap: .75rem; margin-top: 1.5rem; }
+    .button {
+      max-width: 100%; display: inline-block; font: 650 .95rem/1.5 system-ui, sans-serif;
+      color: var(--ink); background: var(--card); border: 1px solid #66859f;
+      padding: .65rem 1rem; border-radius: .6rem; cursor: pointer;
+    }
+    .primary { color: #06201a; background: var(--mint); border-color: var(--mint); }
+    .button:hover { filter: brightness(1.12); text-decoration: underline; }
+    .card, .scroll { background: var(--card); border: 1px solid var(--rule); border-radius: 1rem; }
+    .card { padding: clamp(1rem, 3vw, 1.5rem); }
+    .sample h2 { margin: 0 0 .85rem; font-size: 1.2rem; }
+    audio { width: 100%; min-width: 0; display: block; }
+    blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--mint); }
+    .note, footer, .sample a { font-size: .93rem; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .stats a { color: var(--muted); font-size: .94rem; text-decoration: none; }
+    .stats a:hover { border-color: var(--mint); text-decoration: underline; }
+    .stats strong { display: block; color: var(--mint); font-size: 1.8rem; line-height: 1.25; margin-bottom: .4rem; }
+    .scroll { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; padding: 1rem; font-weight: 700; }
+    th, td { text-align: right; padding: .75rem 1rem; border-top: 1px solid var(--rule); }
+    th:first-child, .formats :is(th, td) { text-align: left; }
+    thead { color: var(--muted); background: #0e1828; }
+    tbody th { font-weight: 550; min-width: 10rem; }
+    td { white-space: nowrap; }
+    .formats td { white-space: normal; min-width: 7rem; }
+    .ours { color: var(--mint); background: #103039; font-weight: 700; }
+    details { margin-block: 1rem; }
+    summary { cursor: pointer; color: var(--mint); padding-block: .65rem; }
+    img { display: block; max-width: 100%; height: auto; margin-top: .75rem; }
+    pre { background: #070d17; border-radius: .75rem; padding: 1rem; white-space: pre-wrap; font-size: .92rem; }
+    code { overflow-wrap: anywhere; }
+    [hidden] { display: none; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--rule); }
+    @media (max-width: 56rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      nav { column-gap: 1rem; }
+      .stats { grid-template-columns: minmax(0, 1fr); }
+      .stats a { padding: 1rem; }
+      th, td { padding: .65rem .75rem; }
+      tbody th { min-width: 8rem; }
+    }
+    @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="#top"><span class="badge" aria-hidden="true">FP</span>WhisperTurbo-FP</a>
+      <nav aria-label="Ana menü">
+        <a href="#benchmarks">Sonuçlar</a>
+        <a href="#speed">Hız</a>
+        <a href="#formats">Formatlar</a>
+        <a href="#quickstart">Hızlı başlangıç</a>
+        <a href="https://huggingface.co/darkem0/whisperturbo-fp">Hugging Face</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="hero">
+        <div>
+          <p class="kicker"><span lang="en">Fast &amp; Performance</span> · Fiyat–Performans · Apache-2.0</p>
+          <h1>WhisperTurbo-FP</h1>
+          <p class="lead"><strong>Whisper Large-v3 Turbo ile Türkçe ses tanıma.</strong> Dikte, altyazı ve toplu ses çözümleme için Türkçeye uyarlanan model, FLEURS-TR Fixed’te %3,23 kelime hata oranına ulaştı.</p>
+          <p class="note">Yaklaşık 809 milyon parametre · 32 kodlayıcı katmanı · 4 kod çözücü katmanı</p>
+          <div class="actions">
+            <a class="button primary" lang="en" href="https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo">Live Showcase Space</a>
+            <a class="button" lang="en" href="https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233">FP Collection</a>
+          </div>
+        </div>
+        <section class="sample card" aria-labelledby="sample">
+          <h2 id="sample">Türkçe ses örneği</h2>
+          <audio controls preload="metadata" aria-labelledby="sample" aria-describedby="transcript">
+            <source src="./sample_tr.wav" type="audio/wav">
+            <a href="./sample_tr.wav">Ses kaydını indir</a>
+          </audio>
+          <blockquote id="transcript">Yapıları kazıyarak ya da duvar yazısı yazarak onlara saygısızlık etmeyin.</blockquote>
+          <p class="note">Önceden kaydedilmiş bu örneğin metni, üç dönüştürülmüş modelin çıktısıyla birebir eşleşti.</p>
+          <a href="./sample_tr.wav" download>WAV dosyasını indir</a> · <a href="./SAMPLE_ATTRIBUTION.md">Kaynak ve lisans</a>
+        </section>
+      </div>
+
+      <div class="stats">
+        <a class="card" href="#fleurs"><strong>%3,23 WER</strong>FLEURS-TR Fixed · 743 kayıt<br>9 model içinde en düşük kelime hata oranı</a>
+        <a class="card" href="#domains"><strong>%8,42 WER</strong>MediaSpeech · 252 kayıt<br>Türkçe geliştirme alt kümesi, TR-v1</a>
+        <a class="card" href="#speed"><strong>493,13×</strong>RTX 5070 Ti · 12’li toplu işlem<br>Isınma sonrası, 2,07 GiB tepe bellek</a>
+      </div>
+
+      <h2 id="benchmarks">Türkçe konuşma tanıma sonuçları</h2>
+      <p>Kelime hata oranı (WER) ve karakter hata oranı (CER) düştükçe doğruluk artar. Referans metin ve normalleştirme yöntemi sonuçları etkiler. Modelleri aynı sütunda karşılaştırın. Çizgi (—) ölçümün raporlanmadığını gösterir.</p>
+      <nav aria-label="Sonuç tabloları">
+        <a href="#fleurs">FLEURS-TR Fixed</a>
+        <a href="#domains">FLEURS ve MediaSpeech</a>
+        <a href="#mubench">μ-Bench</a>
+      </nav>
+      <h3 id="fleurs">FLEURS-TR Fixed</h3>
+      <p><a href="../evidence/fleurs-tr-fixed.json">Değerlendirme</a> aynı 743 kaydın özgün ve düzeltilmiş referanslarını kullanır. <code>score_fleurs_fixed.py</code>, <code>balbal-normalizer</code> ile alternatif yazımları da hesaba katar.</p>
+      <div class="scroll" role="region" aria-labelledby="fixed-caption" tabindex="0">
+        <table>
+          <caption id="fixed-caption">743 kayıtta referans metne göre hata oranları</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Özgün WER</th><th scope="col">Düzeltilmiş WER</th><th scope="col">Düzeltilmiş CER</th></tr></thead>
+          <tbody>
+            <tr class="ours"><th scope="row">darkem0/whisperturbo-fp</th><td>4.06%</td><td>3.23%</td><td>0.89%</td></tr>
+            <tr><th scope="row">erayyapagci/balbal-v2-manas</th><td>4.10%</td><td>3.24%</td><td>0.87%</td></tr>
+            <tr><th scope="row">openai/whisper-large-v3-turbo</th><td>4.07%</td><td>3.28%</td><td>0.90%</td></tr>
+            <tr><th scope="row">turkmedstt/whisper-large-v3-turkish-general</th><td>4.17%</td><td>3.34%</td><td>1.10%</td></tr>
+            <tr><th scope="row">erayyapagci/balbal-v2</th><td>5.22%</td><td>4.38%</td><td>1.17%</td></tr>
+            <tr><th scope="row">mihuai/turkish-stt-66m-v2</th><td>5.26%</td><td>4.47%</td><td>1.28%</td></tr>
+            <tr><th scope="row">facebook/omniASR-LLM-7B</th><td>5.31%</td><td>4.48%</td><td>1.18%</td></tr>
+            <tr><th scope="row">atasoglu/seda-v0.2</th><td>6.20%</td><td>5.34%</td><td>1.60%</td></tr>
+            <tr><th scope="row">Qwen/Qwen3-ASR-1.7B</th><td>6.52%</td><td>5.75%</td><td>1.47%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>WhisperTurbo-FP, Balbal v2 Manas’tan bir kelime hatası daha az yaptı (427’ye karşı 428). Manas’ın karakter hata oranı daha düşüktü (%0,87’ye karşı %0,89).</p>
+
+      <h3 id="domains">FLEURS ve MediaSpeech</h3>
+      <p><a href="../evidence/global-995.json">995 kayıtlık değerlendirme</a>, FLEURS Türkçe test kümesini (743 kayıt) ve MediaSpeech Türkçe geliştirme alt kümesini (252 kayıt) kapsar. Std yöntemi harfleri küçültür ve noktalama işaretlerini kaldırır.</p>
+      <div class="scroll" role="region" aria-labelledby="global-caption" tabindex="0">
+        <table>
+          <caption id="global-caption">Normalleştirme yöntemine göre WER (Std / TR-v1 / TR-v2)</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">FLEURS (743)</th><th scope="col">MediaSpeech (252)</th></tr></thead>
+          <tbody>
+            <tr class="ours"><th scope="row">WhisperTurbo-FP</th><td>6.77% / 5.26% / 5.00%</td><td>8.94% / 8.42% / 8.18%</td></tr>
+            <tr><th scope="row">Balbal v2 Manas</th><td>7.26% / 5.43% / 5.02%</td><td>12.48% / 9.42% / 9.25%</td></tr>
+            <tr><th scope="row">TurkMedSTT General</th><td>9.06% / 5.44% / 5.04%</td><td>7.23% / 6.87% / 6.67%</td></tr>
+            <tr><th scope="row">Whisper Large-v3 Turbo (temel)</th><td>6.79% / 5.27% / —</td><td>24.66% / 22.14% / —</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="mubench">μ-Bench Türkçe</h3>
+      <p><a href="../evidence/mubench-846.json">Her iki yöntem de aynı 846 kaydı</a> kullanır. En düşük WER, Balbal <code>metrics_v2</code> ile Balbal v2 Manas’a, <code>tr_benchmark_v7</code> ile WhisperTurbo-FP’ye aittir.</p>
+      <div class="scroll" role="region" aria-labelledby="mu-caption" tabindex="0">
+        <table>
+          <caption id="mu-caption">846 Türkçe kayıtta iki puanlama yöntemi</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Balbal metrics_v2 WER</th><th scope="col">Balbal metrics_v2 CER</th><th scope="col">TR-v7 WER</th></tr></thead>
+          <tbody>
+            <tr class="ours"><th scope="row">WhisperTurbo-FP</th><td>10.05%</td><td>4.86%</td><td>18.30%</td></tr>
+            <tr><th scope="row">Balbal v2 Manas</th><td>8.55%</td><td>4.56%</td><td>18.51%</td></tr>
+            <tr><th scope="row">Balbal v2</th><td>9.53%</td><td>5.05%</td><td>19.58%</td></tr>
+            <tr><th scope="row">TurkMedSTT General</th><td>9.73%</td><td>4.71%</td><td>31.16%</td></tr>
+            <tr><th scope="row">Whisper Large-v3 Turbo (temel)</th><td>—</td><td>—</td><td>41.95%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Üç değerlendirmede dört modelin kelime hata oranlarını grafikle karşılaştır</summary>
+        <p class="note">Grafik, FLEURS ve MediaSpeech için TR-v1, μ-Bench için TR-v7 sonuçlarını gösterir. Tüm değerler yukarıdaki tablolarda yer alır.</p>
+        <a href="./assets/benchmark-multidomain.png"><img src="./assets/benchmark-multidomain.png" width="1280" height="620" loading="lazy" alt="Dört modelin üç değerlendirmedeki WER grafiğini tam boyutta aç"></a>
+      </details>
+      <p class="note"><a href="../evidence/split-hygiene.json">Örtüşme kontrolünde</a> incelenen bölümlerde ses veya beş kelimelik dizi eşleşmesi bulunmadı. Ses karşılaştırmasında MediaSpeech için SHA-256, diğerleri için dosya eşleştirmesi kullanıldı.</p>
+
+      <h2 id="speed">Toplu işlem hızı</h2>
+      <p><a href="../evidence/throughput-5070ti.json">RTX 5070 Ti ölçümünde</a> 30’ar saniyelik 18 parça (toplam 540 saniye) işlendi. Süreler, ısınma sonrası üç çalıştırmanın ortanca değeridir. Özellik çıkarımı ve GPU üzerinde çıkarım dahildir (FP16, SDPA, ışın genişliği 1).</p>
+      <div class="scroll" role="region" aria-labelledby="speed-caption" tabindex="0">
+        <table>
+          <caption id="speed-caption">NVIDIA GeForce RTX 5070 Ti · 540 saniye ses</caption>
+          <thead><tr><th scope="col">Grup boyutu</th><th scope="col">Ortanca süre</th><th scope="col">Hız çarpanı</th><th scope="col">Tepe GPU belleği</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">12</th><td>1.0950 s</td><td>493.13×</td><td>2,121.19 MiB (2.07 GiB)</td></tr>
+            <tr><th scope="row">8</th><td>1.1909 s</td><td>453.45×</td><td>1,942.11 MiB (1.90 GiB)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Hız çarpanı, bir saniyede kaç saniyelik ses işlendiğini gösterir. Canlı yayın gecikmesi ayrıca ölçülmelidir. <a href="../evidence/open-source-timings.json">Diğer modellerin süreleri</a> farklı bir iş yüküne dayandığı için doğrudan karşılaştırılamaz.</p>
+
+      <h2 id="formats">Model formatları</h2>
+      <div class="scroll" role="region" aria-labelledby="formats-caption" tabindex="0">
+        <table class="formats">
+          <caption id="formats-caption">Ağırlık dosyaları ve doğrulama kayıtları</caption>
+          <thead><tr><th scope="col">Format</th><th scope="col">Çalışma ortamı</th><th scope="col">Boyut</th><th scope="col">Kontrol</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Safetensors FP16</th><td>Transformers</td><td>1.62 GB</td><td><a href="../release.json">SHA-256</a></td></tr>
+            <tr><th scope="row">CTranslate2 FP16</th><td>faster-whisper</td><td>1.62 GB</td><td><a href="../evidence/ct2-fp16-smoke.json">CPU (float32) · 10.61 s</a></td></tr>
+            <tr><th scope="row">CTranslate2 INT8</th><td>faster-whisper</td><td>814 MB</td><td><a href="../evidence/ct2-int8-smoke.json">CPU (int8) · 3.981 s</a></td></tr>
+            <tr><th scope="row">GGML</th><td>whisper.cpp</td><td>1.62 GB</td><td><a href="../evidence/ggml-smoke.json">CPU · 7.647 s</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Üç dönüştürülmüş sürüm de <a href="#sample">örnek kaydın metniyle</a> birebir eşleşti. CPU süreleri yalnızca bu kayda aittir. Boyutlar ondalık birimlerle yuvarlandı.</p>
+      <p><a href="../evidence/weight-sha256.txt">Dosya adları ve SHA-256 değerleri</a> · <a href="https://huggingface.co/darkem0/whisperturbo-fp/tree/main">Hugging Face model dosyaları</a></p>
+      <p><a href="../downloads/whisperturbo-fp-one-click.zip" download>Entegrasyon paketini indir (ZIP)</a> · Paket yerel API kurulumu, Obsidian eklentisi ve dönüştürme betiklerini içerir. Model ağırlıklarını ayrıca indirin.</p>
+
+      <h2 id="quickstart">Hızlı başlangıç</h2>
+      <div class="card">
+        <p><a href="./sample_tr.wav" download>sample_tr.wav</a> dosyasını kaydedin. Python ortamınızda aynı klasörden şu komutları çalıştırın.</p>
+        <pre><code id="commands">python -m pip install whisperturbo-fp
+whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp</code></pre>
+        <div class="actions">
+          <button class="button" type="button" id="copy" hidden>Komutları kopyala</button>
+          <a href="https://huggingface.co/darkem0/whisperturbo-fp#quickstart">Transformers ile Python örneği</a>
+        </div>
+        <div role="status" id="feedback"></div>
+      </div>
+    </main>
+
+    <footer class="bar">
+      <span>WhisperTurbo-FP · <a href="../LICENSE">Apache-2.0</a> · <a href="https://www.linkedin.com/in/emre-aslan-626584223/">Emre Aslan</a></span>
+      <a href="#top">Başa dön</a>
+    </footer>
+  </div>
+  <script>
+    const copy = document.getElementById('copy');
+    const feedback = document.getElementById('feedback');
+    if (navigator.clipboard?.writeText) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        feedback.textContent = '';
+        try {
+          await navigator.clipboard.writeText(document.getElementById('commands').textContent);
+          feedback.textContent = 'Komutlar kopyalandı.';
+        } catch {
+          feedback.textContent = 'Kopyalama başarısız oldu. Komutları seçip elle kopyalayın.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

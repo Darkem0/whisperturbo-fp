@@ -1,0 +1,16 @@
+{
+  "release": "whisperturbo-fp-v48-mb-s0800",
+  "name": "WhisperTurbo-FP",
+  "subtitle": "Fast & Performance Turkish Speech Recognition",
+  "architecture": "Whisper Large-v3 Turbo",
+  "encoder_layers": 32,
+  "decoder_layers": 4,
+  "d_model": 1280,
+  "base_model": "openai/whisper-large-v3-turbo",
+  "license": "apache-2.0",
+  "weights_sha256": "e429f4b6d87c2cd575bf2dfe93d206f307273723b5243453c8e4ca3094711b61",
+  "hf_repo": "darkem0/whisperturbo-fp",
+  "pip_package": "whisperturbo-fp",
+  "author": "Emre Aslan",
+  "linkedin_url": "https://www.linkedin.com/in/emre-aslan-626584223/"
+}
