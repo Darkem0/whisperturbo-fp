@@ -854,13 +854,11 @@ Console.WriteLine(result.Text);
 
 ## Training Data & Split Hygiene
 
-- **Base checkpoint:** `openai/whisper-large-v3-turbo` (809M parameters; 32 encoder / 4 decoder layers).
-- **Public Turkish training splits:**
-  - `google/fleurs` (`tr_tr` `train` and `validation` splits only; `test` split strictly excluded)
-  - `ymoslem/MediaSpeech` (Turkish `train` split only; held-out 252-clip dev subset strictly excluded)
-  - Mozilla Common Voice 22 Turkish (`train` split only; `dev` and `test` splits strictly excluded)
-  - Additional curated Turkish speech corpora, strictly deduplicated against all held-out evaluation sets.
-- **Contamination & split audit ([evidence/split-hygiene.json](evidence/split-hygiene.json)):** Zero audio-file matches (SHA-256 on MediaSpeech, file matching across the remaining sets) and zero text 5-gram overlaps across all 6 held-out evaluation benchmarks (4,457 clips: FLEURS-TR `test` 743, Speech-MASSIVE 1,892, MediaSpeech-252, μ-Bench 846, RTT Holdout 456, TurkSpeak-67 268).
+WhisperTurbo-FP builds on `openai/whisper-large-v3-turbo` (809M parameters, 32 encoder layers and 4 decoder layers).
+
+Selected sources used in fine-tuning include the Turkish subset of [ESPnet YODAS (OWSM v4)](https://huggingface.co/datasets/espnet/yodas_owsmv4) and the training split of the [ISSAI Turkish Speech Corpus](https://huggingface.co/datasets/issai/Turkish_Speech_Corpus). Fine-tuning also used separate training or validation splits from some corpora represented in the evaluations.
+
+The [split audit](evidence/split-hygiene.json) reports zero audio-file matches and zero text 5-gram matches for the held-out splits it checked.
 
 ## Limitations
 
@@ -878,9 +876,9 @@ RTX 5070 Ti’da FP’nin tepe hızı **553,78×** oldu. Tepe hızları karşıl
 
 Kısa, 16 kHz tek kanallı bir WAV dosyası için hızlı başlangıçtaki `sample_tr.wav` yolunu değiştirin. Uzun kayıtlar için yerel zaman damgaları örneğini kullanın. Özellikle gürültülü görüşmelerde isimleri ve sayıları ses kaydıyla karşılaştırın.
 
-**Eğitim verisinde hangi veri setleri kullanıldı ve test sızıntısı (data leakage) kontrolü yapıldı mı?**
+**Eğitim verisi hangi kaynaklardan geldi ve test sızıntısı nasıl kontrol edildi?**
 
-Model `openai/whisper-large-v3-turbo` üzerine yalnızca kamuya açık eğitim bölümleri (`google/fleurs` `tr_tr` train+validation, `ymoslem/MediaSpeech` train, Mozilla Common Voice 22 Türkçe train) ve tüm değerlendirme kümelerinden ayrıştırılmış ek Türkçe konuşma verileriyle eğitildi. Tüm test ve doğrulama bölümleri (`FLEURS test`, `MediaSpeech-252`, `CV22 dev/test`, `Speech-MASSIVE`, `μ-Bench`, `RTT Holdout`, `TurkSpeak-67`) eğitim dışında tutuldu; [split-hygiene.json](evidence/split-hygiene.json) denetimi 4.457 değerlendirme kaydında **0 ses eşleşmesi** ve **0 metin 5-gram çakışması** doğruladı.
+İnce ayarda kullanılan kaynaklar arasında [ESPnet YODAS (OWSM v4)](https://huggingface.co/datasets/espnet/yodas_owsmv4) Türkçe alt kümesi ve [ISSAI Turkish Speech Corpus](https://huggingface.co/datasets/issai/Turkish_Speech_Corpus) eğitim bölümü yer alıyor. Değerlendirmelerde adı geçen bazı veri setlerinin, puanlamada kullanılan bölümlerden ayrı eğitim veya doğrulama bölümleri de ince ayarda kullanıldı. [Veri ayrımı denetimi](evidence/split-hygiene.json), kontrol edilen değerlendirme bölümlerinde ses dosyası eşleşmesi ve metinde beş sözcüklük dizi eşleşmesi bulmadığını raporluyor.
 
 ## Citation
 
