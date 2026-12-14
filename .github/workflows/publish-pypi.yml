@@ -1,0 +1,35 @@
+name: Publish a release to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: GitHub release tag to publish
+        required: true
+        type: string
+        default: v0.1.0
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download and verify release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir release
+          (cd release && sha256sum --check --strict SHA256SUMS)
+          mkdir dist
+          version=${TAG#v}
+          cp "release/whisperturbo_fp-${version}-py3-none-any.whl" "release/whisperturbo_fp-${version}.tar.gz" dist/
+      - name: Publish the verified wheel and source distribution
+        uses: pypa/gh-action-pypi-publish@106e0b0b7c337fa67ed433972f777c6357f78598 # v1.13.0
