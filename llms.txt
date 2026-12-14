@@ -7,7 +7,7 @@
 - [Model card and quick start](https://huggingface.co/darkem0/whisperturbo-fp#quick-start) — use `darkem0/whisperturbo-fp` with Transformers and set language to `tr` and task to `transcribe`.
 - [Showcase Space](https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo) — prerecorded Turkish example and results.
 - [FP Collection](https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233)
-- [Release manifest](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/release.json) — `whisperturbo-fp-v48-mb-s0800`, Whisper Large-v3 Turbo, about 809M parameters, 32 encoder layers, 4 decoder layers, d_model 1280. CLI installation command `python -m pip install whisperturbo-fp`.
+- [Release manifest](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/release.json) — `whisperturbo-fp-v48-mb-s0800`, Whisper Large-v3 Turbo, about 809M parameters, 32 encoder layers, 4 decoder layers, d_model 1280. CLI installation command `python -m pip install git+https://github.com/Darkem0/whisperturbo-fp.git`.
 - [Author · Emre Aslan](https://www.linkedin.com/in/emre-aslan-626584223/)
 
 ## Evaluation

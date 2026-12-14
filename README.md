@@ -155,7 +155,7 @@ Save [sample_tr.wav](https://huggingface.co/darkem0/whisperturbo-fp/resolve/main
 ### Command line and Python
 
 ```bash
-python -m pip install whisperturbo-fp
+python -m pip install git+https://github.com/Darkem0/whisperturbo-fp.git
 whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp
 ```
 
