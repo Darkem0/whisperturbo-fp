@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WhisperTurbo-FP · Türkçe ses tanıma | Whisper Large-v3 Turbo</title>
-  <meta name="description" content="WhisperTurbo-FP ile Türkçe konuşmayı metne dönüştürün. FLEURS-TR Fixed’te %3,23 kelime hata oranı. Örnek ses, hız ölçümleri ve dört model formatı.">
+  <title>WhisperTurbo-FP · Türkçe konuşma tanıma ve ses transkripsiyonu</title>
+  <meta name="description" content="WhisperTurbo-FP ile Türkçe sesi metne dönüştürün. Ses örneğini dinleyin, FLEURS-TR Fixed’teki %3,23 kelime hata oranını ve kurulum seçeneklerini inceleyin.">
+  <meta name="author" content="Emre Aslan">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="WhisperTurbo-FP · Fast &amp; Performance Turkish Whisper Large-v3 Turbo">
-  <meta property="og:description" content="Türkçe ses tanıma için Whisper Large-v3 Turbo. Örnek kaydı dinleyin, hata oranlarını ve toplu işlem hızını karşılaştırın.">
-  <meta property="og:image" content="https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/assets/benchmark-multidomain.png">
-  <meta property="og:image:alt" content="Dört modelin FLEURS, MediaSpeech ve μ-Bench kelime hata oranları">
+  <meta property="og:title" content="WhisperTurbo-FP · Whisper Large-v3 Turbo ile Türkçe konuşma tanıma">
+  <meta property="og:description" content="Türkçe bir kaydı dinleyin, hata oranlarını karşılaştırın ve modeli kendi uygulamanızda çalıştırın.">
+  <meta property="og:image" content="https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/assets/banner_dark.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="WhisperTurbo-FP Türkçe konuşma tanıma modeli ve RTX 5070 Ti üzerinde toplu işlem sonuçları">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
@@ -45,11 +48,11 @@
     nav a:hover, .brand:hover { text-decoration: underline; }
     .brand { color: var(--ink); gap: .65rem; }
     .badge { color: #06201a; background: var(--mint); padding: .2rem .55rem; border-radius: .45rem; font-weight: 850; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 2rem; padding: clamp(2rem, 5vw, 4rem) 0 2rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 2rem; padding: clamp(1.25rem, 3vw, 2.25rem) 0 1rem; }
     .hero > *, .bar > *, .actions > * { min-width: 0; }
     .kicker { color: var(--mint); font-weight: 700; letter-spacing: .065em; font-size: .85rem; margin: 0 0 .65rem; }
     h1, h2, h3 { line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
-    h1 { margin: 0; font-size: clamp(1.75rem, 7.6vw, 3.45rem); letter-spacing: -.045em; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.65rem); letter-spacing: -.045em; }
     h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 3rem 0 1rem; }
     h3 { margin: 2rem 0 .7rem; font-size: 1.25rem; }
     p { margin: .75rem 0 1rem; max-width: 78ch; color: var(--muted); }
@@ -69,10 +72,13 @@
     audio { width: 100%; min-width: 0; display: block; }
     blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--mint); }
     .note, footer, .sample a { font-size: .93rem; color: var(--muted); }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-    .stats a { color: var(--muted); font-size: .94rem; text-decoration: none; }
-    .stats a:hover { border-color: var(--mint); text-decoration: underline; }
-    .stats strong { display: block; color: var(--mint); font-size: 1.8rem; line-height: 1.25; margin-bottom: .4rem; }
+    .visual { display: block; margin: 1.25rem 0; border-radius: 1rem; }
+    .visual img { width: 100%; border-radius: inherit; margin: 0; }
+    .visual:hover { outline: 1px solid var(--mint); }
+    .routes { margin: 1rem 0; }
+    .routes div { display: grid; grid-template-columns: minmax(10rem, 1fr) 3fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
+    .routes dt { font-weight: 700; }
+    .routes dd { margin: 0; color: var(--muted); }
     .scroll { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
     table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
     caption { text-align: left; padding: 1rem; font-weight: 700; }
@@ -87,14 +93,13 @@
     summary { cursor: pointer; color: var(--mint); padding-block: .65rem; }
     img { display: block; max-width: 100%; height: auto; margin-top: .75rem; }
     pre { background: #070d17; border-radius: .75rem; padding: 1rem; white-space: pre-wrap; font-size: .92rem; }
-    code { overflow-wrap: anywhere; }
+    code { color: var(--ink); overflow-wrap: anywhere; }
     [hidden] { display: none; }
     footer { margin-top: 3rem; border-top: 1px solid var(--rule); }
     @media (max-width: 56rem) {
       .hero { grid-template-columns: minmax(0, 1fr); }
       nav { column-gap: 1rem; }
-      .stats { grid-template-columns: minmax(0, 1fr); }
-      .stats a { padding: 1rem; }
+      .routes div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
       th, td { padding: .65rem .75rem; }
       tbody th { min-width: 8rem; }
     }
@@ -110,20 +115,25 @@
         <a href="#benchmarks">Sonuçlar</a>
         <a href="#speed">Hız</a>
         <a href="#formats">Formatlar</a>
+        <a href="#serving" lang="en">Serving</a>
         <a href="#quickstart">Hızlı başlangıç</a>
         <a href="https://huggingface.co/darkem0/whisperturbo-fp">Hugging Face</a>
       </nav>
     </header>
 
     <main id="main" tabindex="-1">
+      <a class="visual" href="./assets/banner_dark.png">
+        <img src="./assets/banner_dark.png" width="1280" height="540" fetchpriority="high" alt="WhisperTurbo-FP Türkçe konuşma tanıma modelinin tanıtımını tam boyutta aç">
+      </a>
       <div class="hero">
         <div>
-          <p class="kicker"><span lang="en">Fast &amp; Performance</span> · Fiyat–Performans · Apache-2.0</p>
-          <h1>WhisperTurbo-FP</h1>
-          <p class="lead"><strong>Whisper Large-v3 Turbo ile Türkçe ses tanıma.</strong> Dikte, altyazı ve toplu ses çözümleme için Türkçeye uyarlanan model, FLEURS-TR Fixed’te %3,23 kelime hata oranına ulaştı.</p>
+          <p class="kicker">Whisper Large-v3 Turbo · Apache-2.0</p>
+          <h1>WhisperTurbo-FP ile Türkçe konuşma tanıma</h1>
+          <p class="lead">Dikte, altyazı ve toplu transkripsiyon için Türkçe sesi metne dönüştürün. Örnek kaydı dinleyip metni takip edebilirsiniz.</p>
           <p class="note">Yaklaşık 809 milyon parametre · 32 kodlayıcı katmanı · 4 kod çözücü katmanı</p>
           <div class="actions">
-            <a class="button primary" lang="en" href="https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo">Live Showcase Space</a>
+            <a class="button primary" href="#quickstart">Modeli çalıştır</a>
+            <a class="button" lang="en" href="https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo">Showcase Space</a>
             <a class="button" lang="en" href="https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233">FP Collection</a>
           </div>
         </div>
@@ -139,13 +149,11 @@
         </section>
       </div>
 
-      <div class="stats">
-        <a class="card" href="#fleurs"><strong>%3,23 WER</strong>FLEURS-TR Fixed · 743 kayıt<br>9 model içinde en düşük kelime hata oranı</a>
-        <a class="card" href="#domains"><strong>%8,42 WER</strong>MediaSpeech · 252 kayıt<br>Türkçe geliştirme alt kümesi, TR-v1</a>
-        <a class="card" href="#speed"><strong>493,13×</strong>RTX 5070 Ti · 12’li toplu işlem<br>Isınma sonrası, 2,07 GiB tepe bellek</a>
-      </div>
-
       <h2 id="benchmarks">Türkçe konuşma tanıma sonuçları</h2>
+      <a class="visual" href="./assets/at_a_glance_dark.png">
+        <img src="./assets/at_a_glance_dark.png" width="1280" height="260" loading="lazy" alt="FLEURS-TR Fixed ve MediaSpeech sonuçlarını, işlem hızını ve dört model formatını tam boyutta aç">
+      </a>
+      <p>WhisperTurbo-FP, <a href="#fleurs">FLEURS-TR Fixed’te %3,23</a> ile karşılaştırılan dokuz model arasındaki en düşük kelime hata oranına ulaştı. <a href="#domains">MediaSpeech’te bu oran %8,42</a> (TR-v1) oldu. Model, <a href="#speed">RTX 5070 Ti üzerinde 12’li gruplarla</a> 540 saniyelik sesi 1,095 saniyede işledi.</p>
       <p>Kelime hata oranı (WER) ve karakter hata oranı (CER) düştükçe doğruluk artar. Referans metin ve normalleştirme yöntemi sonuçları etkiler. Modelleri aynı sütunda karşılaştırın. Çizgi (—) ölçümün raporlanmadığını gösterir.</p>
       <nav aria-label="Sonuç tabloları">
         <a href="#fleurs">FLEURS-TR Fixed</a>
@@ -188,7 +196,7 @@
         </table>
       </div>
       <h3 id="mubench">μ-Bench Türkçe</h3>
-      <p><a href="../evidence/mubench-846.json">Her iki yöntem de aynı 846 kaydı</a> kullanır. En düşük WER, Balbal <code>metrics_v2</code> ile Balbal v2 Manas’a, <code>tr_benchmark_v7</code> ile WhisperTurbo-FP’ye aittir.</p>
+      <p><a href="../evidence/mubench-846.json">İki puanlama yöntemi</a> aynı 846 kaydı kullanır. En düşük WER, Balbal <code>metrics_v2</code> ile Balbal v2 Manas’a, <code>tr_benchmark_v7</code> ile WhisperTurbo-FP’ye aittir.</p>
       <div class="scroll" role="region" aria-labelledby="mu-caption" tabindex="0">
         <table>
           <caption id="mu-caption">846 Türkçe kayıtta iki puanlama yöntemi</caption>
@@ -238,7 +246,36 @@
       </div>
       <p>Üç dönüştürülmüş sürüm de <a href="#sample">örnek kaydın metniyle</a> birebir eşleşti. CPU süreleri yalnızca bu kayda aittir. Boyutlar ondalık birimlerle yuvarlandı.</p>
       <p><a href="../evidence/weight-sha256.txt">Dosya adları ve SHA-256 değerleri</a> · <a href="https://huggingface.co/darkem0/whisperturbo-fp/tree/main">Hugging Face model dosyaları</a></p>
-      <p><a href="../downloads/whisperturbo-fp-one-click.zip" download>Entegrasyon paketini indir (ZIP)</a> · Paket yerel API kurulumu, Obsidian eklentisi ve dönüştürme betiklerini içerir. Model ağırlıklarını ayrıca indirin.</p>
+      <p><a href="../downloads/whisperturbo-fp-one-click.zip" download>Entegrasyon paketini indir (ZIP)</a> · Paket yerel API kurulumu, Obsidian eklentisi ve dönüştürme betiklerini içerir. Model ağırlıklarını ayrıca indirin. Docker sunucusunu kullanacaksanız Obsidian eklentisinin <a href="../integration-kit/obsidian-whisperturbo-fp/main.js"><code>main.js</code></a> dosyasındaki <code>model</code> değerini <code>whisper-large-v3-turbo-turkish</code> olarak değiştirin.</p>
+
+      <section aria-labelledby="serving">
+        <h2 id="serving" lang="en">Serving</h2>
+        <a class="visual" href="./assets/serving_stack_dark.png">
+          <img src="./assets/serving_stack_dark.png" width="1280" height="420" loading="lazy" alt="GPU, CPU ve masaüstü için model çalıştırma seçeneklerini ve uygulama bağlantılarını tam boyutta aç">
+        </a>
+        <dl class="routes">
+          <div>
+            <dt>Transformers</dt>
+            <dd>Python’da <code>transformers</code> ile <code>darkem0/whisperturbo-fp</code> modelini yükleyin. <a href="../quickstart.py">Örnek betik</a> dili <code>tr</code>, görevi <code>transcribe</code> olarak ayarlar.</dd>
+          </div>
+          <div>
+            <dt>Docker · <code>server.py</code></dt>
+            <dd>Entegrasyon paketinde <code>model/</code> dizinine Transformers dosyalarını yerleştirin. <a href="../integration-kit/deploy/README.md">Docker Compose ile</a> yerel CPU sunucusunu başlatın. <a href="../integration-kit/deploy/server.py">API</a>, <code>POST /v1/audio/transcriptions</code> isteklerinde <code>whisper-large-v3-turbo-turkish</code> kimliğini kullanır.</dd>
+          </div>
+          <div>
+            <dt>vLLM</dt>
+            <dd>Whisper desteği olan bir kurulumda <code>vllm serve darkem0/whisperturbo-fp</code> komutunu deneyin. Bu sürüm için vLLM hız ölçümü yok.</dd>
+          </div>
+          <div>
+            <dt>faster-whisper · CT2</dt>
+            <dd>CTranslate2 model dizinini <code>WhisperModel</code> sınıfına verin. FP16 ve INT8 sürümlerinin <a href="#formats">CPU kontrol sonuçlarını</a> karşılaştırın.</dd>
+          </div>
+          <div>
+            <dt>whisper.cpp · GGML</dt>
+            <dd>GGML dosyasıyla örneği çalıştırın. <code>whisper-cli -m formats/ggml/ggml-model.bin -f sample_tr.wav -l tr</code></dd>
+          </div>
+        </dl>
+      </section>
 
       <h2 id="quickstart">Hızlı başlangıç</h2>
       <div class="card">
@@ -247,14 +284,14 @@
 whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp</code></pre>
         <div class="actions">
           <button class="button" type="button" id="copy" hidden>Komutları kopyala</button>
-          <a href="https://huggingface.co/darkem0/whisperturbo-fp#quickstart">Transformers ile Python örneği</a>
+          <a href="https://huggingface.co/darkem0/whisperturbo-fp#transformers">Transformers ile Python örneği</a>
         </div>
         <div role="status" id="feedback"></div>
       </div>
     </main>
 
     <footer class="bar">
-      <span>WhisperTurbo-FP · <a href="../LICENSE">Apache-2.0</a> · <a href="https://www.linkedin.com/in/emre-aslan-626584223/">Emre Aslan</a></span>
+      <span><a href="../release.json">WhisperTurbo-FP</a> · <a href="../LICENSE">Apache-2.0</a> · <a href="https://www.linkedin.com/in/emre-aslan-626584223/">Emre Aslan</a></span>
       <a href="#top">Başa dön</a>
     </footer>
   </div>

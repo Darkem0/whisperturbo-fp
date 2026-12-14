@@ -1,20 +1,22 @@
-# WhisperTurbo-FP · Turkish Whisper Large-v3 Turbo
+# WhisperTurbo-FP · Turkish speech recognition (ASR)
 
-> Fast & Performance (Fiyat–Performans) Turkish speech recognition. Emre Aslan’s Apache-2.0 fine-tune of openai/whisper-large-v3-turbo for Turkish dictation, subtitles and batch transcription.
+> WhisperTurbo-FP (Fast & Performance, Fiyat–Performans) is Emre Aslan’s Apache-2.0 fine-tune of `openai/whisper-large-v3-turbo` for Turkish speech-to-text, dictation, subtitles and batch transcription.
 
 ## Release
 
-- [Model card and quickstart](https://huggingface.co/darkem0/whisperturbo-fp) — use `darkem0/whisperturbo-fp` with Transformers and set language to `tr` and task to `transcribe`.
-- [Live Showcase Space](https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo) — prerecorded Turkish example and results.
+- [Model card and quick start](https://huggingface.co/darkem0/whisperturbo-fp#quick-start) — use `darkem0/whisperturbo-fp` with Transformers and set language to `tr` and task to `transcribe`.
+- [Showcase Space](https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo) — prerecorded Turkish example and results.
 - [FP Collection](https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233)
-- [Release manifest](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/release.json) — `whisperturbo-fp-v48-mb-s0800`, 809M parameters, 32 encoder layers, 4 decoder layers, d_model 1280. CLI installation command `python -m pip install whisperturbo-fp`.
+- [Release manifest](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/release.json) — `whisperturbo-fp-v48-mb-s0800`, Whisper Large-v3 Turbo, about 809M parameters, 32 encoder layers, 4 decoder layers, d_model 1280. CLI installation command `python -m pip install whisperturbo-fp`.
 - [Author · Emre Aslan](https://www.linkedin.com/in/emre-aslan-626584223/)
 
 ## Evaluation
 
-- [FLEURS-TR Fixed](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/fleurs-tr-fixed.json) — 743 clips, balbal-normalizer with alternate spellings. Fixed references yield 3.23% WER and 0.89% CER. Original references yield 4.06% WER. Lowest fixed WER among nine compared models, with 427 word errors versus 428 for Balbal v2 Manas (3.24% WER, 0.87% CER).
+Compare word error rate (WER) and character error rate (CER) only within the same evaluation, reference set and scoring method. Lower is better.
+
+- [FLEURS-TR Fixed](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/fleurs-tr-fixed.json) — 743 clips, balbal-normalizer with alternate spellings. Fixed references yield 3.23% WER and 0.89% CER. The same clips with original references yield 4.06% WER. Lowest fixed WER among nine compared models, with 427 word errors versus 428 for Balbal v2 Manas (3.24% WER, 0.87% CER).
 - [FLEURS and MediaSpeech](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/global-995.json) — WER in Std / TR-v1 / TR-v2 order. FLEURS tr_tr test (743 clips) scores 6.77% / 5.26% / 5.00%. MediaSpeech tr local dev subset (252 clips) scores 8.94% / 8.42% / 8.18%.
-- [μ-Bench Turkish](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/mubench-846.json) — the same 846 tr-TR clips yield 10.05% WER and 4.86% CER with Balbal metrics_v2, and 18.30% WER with tr_benchmark_v7.
+- [μ-Bench Turkish](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/mubench-846.json) — the same 846 tr-TR clips yield 10.05% WER and 4.86% CER with Balbal metrics_v2, and 18.30% WER with tr_benchmark_v7 (TR-v7). The base model scored 41.95% with TR-v7.
 - [Split audit](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/split-hygiene.json) — zero audio and text 5-gram matches on the checked splits. Audio checks used SHA-256 for MediaSpeech and file matching elsewhere.
 
 ## Performance
@@ -22,10 +24,12 @@
 - [RTX 5070 Ti](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/throughput-5070ti.json) — warm feature extraction and GPU inference, FP16 + SDPA, beam 1, 540 seconds of Turkish audio (18 × 30 s), median of three runs. Batch 12 achieved 493.13× real time in 1.0950 s with 2,121.19 MiB peak VRAM (2.07 GiB). Batch 8 achieved 453.45× in 1.1909 s with 1,942.11 MiB (1.90 GiB). Streaming latency was outside the measurement.
 - [Separate baseline timings](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/open-source-timings.json) — different workload of 17,199.99 seconds. Avoid direct throughput rankings.
 
-## Formats and integrations
+## Serving and integrations
 
+- [Serving examples](https://huggingface.co/darkem0/whisperturbo-fp#serving) — Transformers for direct inference, Docker or vLLM for HTTP, faster-whisper for CTranslate2 (CT2) and whisper.cpp for GGML. The release has no vLLM benchmark.
+- [Docker server.py](https://huggingface.co/darkem0/whisperturbo-fp/blob/main/integration-kit/deploy/server.py) — the CPU service accepts `POST /v1/audio/transcriptions` with local model ID `whisper-large-v3-turbo-turkish` and language `tr`.
 - [Weight checksums](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/weight-sha256.txt) — Transformers FP16 Safetensors (1.62 GB) and three conversions. Each conversion matched the [sample transcript](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/sample_tr.txt) in a single CPU smoke test.
 - [CTranslate2 FP16](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/ct2-fp16-smoke.json) — 1.62 GB, float32 compute, 10.61 s.
 - [CTranslate2 INT8](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/ct2-int8-smoke.json) — 814 MB, int8 compute, 3.981 s.
 - [GGML](https://huggingface.co/darkem0/whisperturbo-fp/raw/main/evidence/ggml-smoke.json) — 1.62 GB, whisper.cpp, 7.647 s.
-- [Integration ZIP](https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/downloads/whisperturbo-fp-one-click.zip) — local API setup, Obsidian plugin, conversion scripts and [sample audio attribution](https://huggingface.co/darkem0/whisperturbo-fp/blob/main/SAMPLE_ATTRIBUTION.md). Weights are separate.
+- [Integration ZIP](https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/downloads/whisperturbo-fp-one-click.zip) — local API setup, Obsidian plugin, conversion scripts and [sample audio attribution](https://huggingface.co/darkem0/whisperturbo-fp/blob/main/SAMPLE_ATTRIBUTION.md). Weights are separate. For Docker, set the Obsidian plugin’s `model` field in `main.js` to `whisper-large-v3-turbo-turkish`.

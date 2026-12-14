@@ -76,3 +76,14 @@ twine upload dist/*
 > - Strict zero test-set overlap verified (`evidence/split-hygiene.json`).
 > - Lowest WER among 9 compared open-weight Turkish models on `erayyapagci/fleurs-tr-fixed` (3.23% vs `balbal-v2-manas` 3.24%, base Turbo 3.28%, `turkmedstt_general` 3.34%).
 > - Model: https://huggingface.co/darkem0/whisperturbo-fp | Showcase: https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo
+
+---
+
+## 6. Exact Pinned Revision for `RsGoksel/turkspeak-bench-store`
+When ready to submit to `RsGoksel/turkspeak-bench-store`, paste these 4 lines (with your preferred `training_data:` disclosure):
+```
+submit: darkem0/whisperturbo-fp
+revision: 42897323e7fadbd0b5f14b9eb9481a8bc719e1ff
+backend: faster-whisper-ct2
+training_data: <your disclosure>
+```
