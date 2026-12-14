@@ -161,7 +161,7 @@ model-index:
 
 WhisperTurbo-FP is Emre Aslan’s Turkish fine-tune of [OpenAI Whisper Large-v3 Turbo](https://huggingface.co/openai/whisper-large-v3-turbo). It keeps Turbo’s **809M parameters, 32 encoder layers and 4 decoder layers**. In Transformers, set both the model ID and the processor ID to `darkem0/whisperturbo-fp`. Local transcription costs **$0/min in API fees**. Compute and electricity costs still apply.
 
-[Run it locally](#quick-start) · [Connect an app](#integrations) · [Listen to the sample and browse benchmarks](https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo) · [FP Collection](https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233)
+[Download v0.1.0](https://github.com/Darkem0/whisperturbo-fp/releases/tag/v0.1.0) · [Run the browser demo locally](https://github.com/Darkem0/whisperturbo-fp/tree/main/integration-kit/demo) · [Connect an app](#integrations) · [Listen to the sample and browse benchmarks](https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo) · [FP Collection](https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233)
 
 - **54.5% lower word error rate** on [MediaSpeech](evidence/paired-bootstrap-10k.json) (16.04% → 7.30%) and **56.4% lower** on [μ-Bench TR-v7](evidence/mubench-846.json) (41.95% → 18.30%) relative to base Turbo.
 - **#1 by WER** on [FLEURS-TR Fixed](evidence/fleurs-tr-fixed.json) (3.23%, nine open models) and [RTT Multi-Party](evidence/rtt-holdout-456.json) (32.85%, four public models).
