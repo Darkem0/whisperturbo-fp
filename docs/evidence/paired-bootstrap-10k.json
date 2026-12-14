@@ -1,0 +1,295 @@
+{
+  "n_resamples": 10000,
+  "seed": 42,
+  "note": "WhisperTurbo-FP minus Competitor in pp; negative = WhisperTurbo-FP is better",
+  "comparisons": {
+    "fleurs_tr_fixed_743": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 743,
+        "ours_wer": 3.23,
+        "competitor_wer": 3.24,
+        "diff_pp": -0.01,
+        "ci95_low_pp": -0.4,
+        "ci95_high_pp": 0.38,
+        "significant": false,
+        "winner": "tie"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 743,
+        "ours_wer": 3.23,
+        "competitor_wer": 3.56,
+        "diff_pp": -0.33,
+        "ci95_low_pp": -0.62,
+        "ci95_high_pp": -0.05,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 743,
+        "ours_wer": 3.23,
+        "competitor_wer": 3.34,
+        "diff_pp": -0.12,
+        "ci95_low_pp": -0.44,
+        "ci95_high_pp": 0.21,
+        "significant": false,
+        "winner": "tie"
+      }
+    },
+    "mediaspeech_252_balbal_v2": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 252,
+        "ours_wer": 7.3,
+        "competitor_wer": 7.78,
+        "diff_pp": -0.49,
+        "ci95_low_pp": -1.15,
+        "ci95_high_pp": 0.17,
+        "significant": false,
+        "winner": "tie"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 252,
+        "ours_wer": 7.3,
+        "competitor_wer": 16.04,
+        "diff_pp": -8.74,
+        "ci95_low_pp": -11.43,
+        "ci95_high_pp": -6.25,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 252,
+        "ours_wer": 7.3,
+        "competitor_wer": 5.73,
+        "diff_pp": 1.57,
+        "ci95_low_pp": 1.01,
+        "ci95_high_pp": 2.15,
+        "significant": true,
+        "winner": "Competitor"
+      }
+    },
+    "speech_massive_1892_balbal_v2": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 1892,
+        "ours_wer": 7.24,
+        "competitor_wer": 6.63,
+        "diff_pp": 0.6,
+        "ci95_low_pp": 0.06,
+        "ci95_high_pp": 1.13,
+        "significant": true,
+        "winner": "Competitor"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 1892,
+        "ours_wer": 7.24,
+        "competitor_wer": 7.62,
+        "diff_pp": -0.38,
+        "ci95_low_pp": -0.82,
+        "ci95_high_pp": 0.05,
+        "significant": false,
+        "winner": "tie"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 1892,
+        "ours_wer": 7.24,
+        "competitor_wer": 6.79,
+        "diff_pp": 0.45,
+        "ci95_low_pp": -0.01,
+        "ci95_high_pp": 0.91,
+        "significant": false,
+        "winner": "tie"
+      }
+    },
+    "turkspeak_268_balbal_v2": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 268,
+        "ours_wer": 13.15,
+        "competitor_wer": 20.05,
+        "diff_pp": -6.9,
+        "ci95_low_pp": -9.1,
+        "ci95_high_pp": -4.69,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 268,
+        "ours_wer": 13.15,
+        "competitor_wer": 32.29,
+        "diff_pp": -19.14,
+        "ci95_low_pp": -22.2,
+        "ci95_high_pp": -16.23,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 268,
+        "ours_wer": 13.15,
+        "competitor_wer": 25.74,
+        "diff_pp": -12.59,
+        "ci95_low_pp": -15.14,
+        "ci95_high_pp": -10.1,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      }
+    },
+    "turkspeak_268_tr_v7": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 268,
+        "ours_wer": 14.08,
+        "competitor_wer": 21.37,
+        "diff_pp": -7.28,
+        "ci95_low_pp": -9.53,
+        "ci95_high_pp": -5.05,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 268,
+        "ours_wer": 14.08,
+        "competitor_wer": 32.77,
+        "diff_pp": -18.69,
+        "ci95_low_pp": -21.75,
+        "ci95_high_pp": -15.77,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 268,
+        "ours_wer": 14.08,
+        "competitor_wer": 27.2,
+        "diff_pp": -13.11,
+        "ci95_low_pp": -15.75,
+        "ci95_high_pp": -10.59,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      }
+    },
+    "rtt_456_balbal_v2": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 456,
+        "ours_wer": 32.85,
+        "competitor_wer": 34.7,
+        "diff_pp": -1.84,
+        "ci95_low_pp": -3.18,
+        "ci95_high_pp": -0.49,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 456,
+        "ours_wer": 32.85,
+        "competitor_wer": 36.62,
+        "diff_pp": -3.76,
+        "ci95_low_pp": -5.15,
+        "ci95_high_pp": -2.45,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 456,
+        "ours_wer": 32.85,
+        "competitor_wer": 33.97,
+        "diff_pp": -1.11,
+        "ci95_low_pp": -2.36,
+        "ci95_high_pp": 0.15,
+        "significant": false,
+        "winner": "tie"
+      }
+    },
+    "mubench_846_tr_v7": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 846,
+        "ours_wer": 18.3,
+        "competitor_wer": 18.33,
+        "diff_pp": -0.03,
+        "ci95_low_pp": -1.53,
+        "ci95_high_pp": 1.47,
+        "significant": false,
+        "winner": "tie"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 846,
+        "ours_wer": 18.3,
+        "competitor_wer": 74.85,
+        "diff_pp": -56.55,
+        "ci95_low_pp": -59.52,
+        "ci95_high_pp": -53.66,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 846,
+        "ours_wer": 18.3,
+        "competitor_wer": 15.23,
+        "diff_pp": 3.07,
+        "ci95_low_pp": 1.99,
+        "ci95_high_pp": 4.16,
+        "significant": true,
+        "winner": "Competitor"
+      }
+    },
+    "mubench_846_balbal_v2": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 846,
+        "ours_wer": 10.05,
+        "competitor_wer": 8.55,
+        "diff_pp": 1.5,
+        "ci95_low_pp": 0.65,
+        "ci95_high_pp": 2.38,
+        "significant": true,
+        "winner": "Competitor"
+      },
+      "openai/whisper-large-v3-turbo": {
+        "n_clips": 846,
+        "ours_wer": 10.05,
+        "competitor_wer": 68.13,
+        "diff_pp": -58.08,
+        "ci95_low_pp": -61.09,
+        "ci95_high_pp": -55.17,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 846,
+        "ours_wer": 10.05,
+        "competitor_wer": 9.49,
+        "diff_pp": 0.56,
+        "ci95_low_pp": -0.22,
+        "ci95_high_pp": 1.34,
+        "significant": false,
+        "winner": "tie"
+      }
+    },
+    "mubench_846_fp_tr_spoken": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 846,
+        "ours_wer": 9.11,
+        "competitor_wer": 8.94,
+        "diff_pp": 0.17,
+        "ci95_low_pp": -0.69,
+        "ci95_high_pp": 1.03,
+        "significant": false,
+        "winner": "tie"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 846,
+        "ours_wer": 9.11,
+        "competitor_wer": 9.43,
+        "diff_pp": -0.32,
+        "ci95_low_pp": -1.1,
+        "ci95_high_pp": 0.45,
+        "significant": false,
+        "winner": "tie"
+      },
+      "openai/whisper-large-v3-turbo (raw)": {
+        "n_clips": 846,
+        "ours_wer": 9.11,
+        "competitor_wer": 70.74,
+        "diff_pp": -61.63,
+        "ci95_low_pp": -64.8,
+        "ci95_high_pp": -58.51,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "note": "Local CPU/GPU benchmark timings from timing_*.json on 17,199.99 s Turkish audio",
+  "models": {
+    "erayyapagci/balbal-v2": {
+      "elapsed_s": 62.49,
+      "audio_s": 17199.99,
+      "rtfx": 275.25
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "elapsed_s": 124.46,
+      "audio_s": 17199.99,
+      "rtfx": 138.19
+    },
+    "selimc/whisper-large-v3-turbo-turkish": {
+      "elapsed_s": 224.13,
+      "audio_s": 17199.99,
+      "rtfx": 76.74
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "elapsed_s": 570.6,
+      "audio_s": 17199.99,
+      "rtfx": 30.14
+    }
+  }
+}

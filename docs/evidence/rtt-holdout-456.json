@@ -1,0 +1,145 @@
+{
+  "benchmark": "Extra RTT Multi-Party Telephony Holdout (456 clips: RTT_p01 + RTT_p06)",
+  "clips": 456,
+  "overall": {
+    "clips": 456,
+    "tr_v7": {
+      "wer": 33.31,
+      "cer": 22.21,
+      "word_errors": 1205,
+      "ref_words": 3617
+    },
+    "balbal_v2": {
+      "wer": 32.85,
+      "cer": 22.0,
+      "word_errors": 1190,
+      "ref_words": 3622
+    }
+  },
+  "by_panel": {
+    "RTT_p01": {
+      "clips": 160,
+      "tr_v7": {
+        "wer": 29.22,
+        "cer": 16.72,
+        "word_errors": 296,
+        "ref_words": 1013
+      },
+      "balbal_v2": {
+        "wer": 28.53,
+        "cer": 16.69,
+        "word_errors": 289,
+        "ref_words": 1013
+      }
+    },
+    "RTT_p06": {
+      "clips": 296,
+      "tr_v7": {
+        "wer": 34.91,
+        "cer": 24.32,
+        "word_errors": 909,
+        "ref_words": 2604
+      },
+      "balbal_v2": {
+        "wer": 34.53,
+        "cer": 24.05,
+        "word_errors": 901,
+        "ref_words": 2609
+      }
+    }
+  },
+  "models": {
+    "darkem0/whisperturbo-fp": {
+      "clips": 456,
+      "tr_v7": {
+        "wer": 33.31,
+        "cer": 22.21,
+        "word_errors": 1205,
+        "ref_words": 3617
+      },
+      "balbal_v2": {
+        "wer": 32.85,
+        "cer": 22.0,
+        "word_errors": 1190,
+        "ref_words": 3622
+      }
+    },
+    "openai/whisper-large-v3-turbo": {
+      "clips": 456,
+      "tr_v7": {
+        "wer": 37.02,
+        "cer": 26.14,
+        "word_errors": 1339,
+        "ref_words": 3617
+      },
+      "balbal_v2": {
+        "wer": 36.62,
+        "cer": 25.94,
+        "word_errors": 1326,
+        "ref_words": 3621
+      }
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "clips": 456,
+      "tr_v7": {
+        "wer": 34.56,
+        "cer": 22.82,
+        "word_errors": 1250,
+        "ref_words": 3617
+      },
+      "balbal_v2": {
+        "wer": 33.97,
+        "cer": 22.55,
+        "word_errors": 1231,
+        "ref_words": 3624
+      }
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "clips": 456,
+      "tr_v7": {
+        "wer": 34.78,
+        "cer": 22.89,
+        "word_errors": 1258,
+        "ref_words": 3617
+      },
+      "balbal_v2": {
+        "wer": 34.7,
+        "cer": 22.74,
+        "word_errors": 1257,
+        "ref_words": 3623
+      }
+    }
+  },
+  "baselines": {
+    "v46_final_soup2": {
+      "clips": 456,
+      "tr_v7": {
+        "wer": 33.2,
+        "cer": 22.05,
+        "word_errors": 1201,
+        "ref_words": 3617
+      },
+      "balbal_v2": {
+        "wer": 32.82,
+        "cer": 21.84,
+        "word_errors": 1189,
+        "ref_words": 3623
+      }
+    },
+    "v41_turbo": {
+      "clips": 456,
+      "tr_v7": {
+        "wer": 33.92,
+        "cer": 22.73,
+        "word_errors": 1227,
+        "ref_words": 3617
+      },
+      "balbal_v2": {
+        "wer": 33.56,
+        "cer": 22.51,
+        "word_errors": 1216,
+        "ref_words": 3623
+      }
+    }
+  }
+}

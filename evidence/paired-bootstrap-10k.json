@@ -258,6 +258,38 @@
         "significant": false,
         "winner": "tie"
       }
+    },
+    "mubench_846_fp_tr_spoken": {
+      "erayyapagci/balbal-v2-manas": {
+        "n_clips": 846,
+        "ours_wer": 9.11,
+        "competitor_wer": 8.94,
+        "diff_pp": 0.17,
+        "ci95_low_pp": -0.69,
+        "ci95_high_pp": 1.03,
+        "significant": false,
+        "winner": "tie"
+      },
+      "turkmedstt/whisper-large-v3-turkish-general": {
+        "n_clips": 846,
+        "ours_wer": 9.11,
+        "competitor_wer": 9.43,
+        "diff_pp": -0.32,
+        "ci95_low_pp": -1.1,
+        "ci95_high_pp": 0.45,
+        "significant": false,
+        "winner": "tie"
+      },
+      "openai/whisper-large-v3-turbo (raw)": {
+        "n_clips": 846,
+        "ours_wer": 9.11,
+        "competitor_wer": 70.74,
+        "diff_pp": -61.63,
+        "ci95_low_pp": -64.8,
+        "ci95_high_pp": -58.51,
+        "significant": true,
+        "winner": "WhisperTurbo-FP"
+      }
     }
   }
 }

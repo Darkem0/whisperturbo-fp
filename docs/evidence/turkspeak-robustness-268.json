@@ -1,0 +1,322 @@
+{
+  "benchmark": "TurkSpeak-67 Acoustic Stress Test (268 clips: clean, opus_8kbps, noise_0db, noise_0db_opus_8kbps)",
+  "clips": 268,
+  "models": {
+    "darkem0/whisperturbo-fp": {
+      "overall": {
+        "clips": 268,
+        "tr_v7": {
+          "wer": 14.08,
+          "cer": 5.26,
+          "word_errors": 667,
+          "ref_words": 4736
+        },
+        "balbal_v2": {
+          "wer": 13.15,
+          "cer": 5.04,
+          "word_errors": 640,
+          "ref_words": 4867
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 5.07,
+            "cer": 1.17,
+            "word_errors": 60,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 4.19,
+            "cer": 1.06,
+            "word_errors": 51,
+            "ref_words": 1217
+          }
+        },
+        "opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 7.18,
+            "cer": 1.7,
+            "word_errors": 85,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 6.16,
+            "cer": 1.57,
+            "word_errors": 75,
+            "ref_words": 1217
+          }
+        },
+        "noise_0db": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 12.25,
+            "cer": 3.97,
+            "word_errors": 145,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 11.27,
+            "cer": 3.73,
+            "word_errors": 137,
+            "ref_words": 1216
+          }
+        },
+        "noise_0db_opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 31.84,
+            "cer": 14.18,
+            "word_errors": 377,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 30.98,
+            "cer": 13.78,
+            "word_errors": 377,
+            "ref_words": 1217
+          }
+        }
+      }
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "overall": {
+        "clips": 268,
+        "tr_v7": {
+          "wer": 12.67,
+          "cer": 4.7,
+          "word_errors": 600,
+          "ref_words": 4736
+        },
+        "balbal_v2": {
+          "wer": 11.37,
+          "cer": 4.46,
+          "word_errors": 553,
+          "ref_words": 4865
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 4.9,
+            "cer": 1.14,
+            "word_errors": 58,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 3.87,
+            "cer": 0.95,
+            "word_errors": 47,
+            "ref_words": 1216
+          }
+        },
+        "opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 6.59,
+            "cer": 1.63,
+            "word_errors": 78,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 5.51,
+            "cer": 1.37,
+            "word_errors": 67,
+            "ref_words": 1216
+          }
+        },
+        "noise_0db": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 11.99,
+            "cer": 3.99,
+            "word_errors": 142,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 10.35,
+            "cer": 3.79,
+            "word_errors": 126,
+            "ref_words": 1217
+          }
+        },
+        "noise_0db_opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 27.2,
+            "cer": 12.03,
+            "word_errors": 322,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 25.74,
+            "cer": 11.74,
+            "word_errors": 313,
+            "ref_words": 1216
+          }
+        }
+      }
+    },
+    "openai/whisper-large-v3-turbo": {
+      "overall": {
+        "clips": 268,
+        "tr_v7": {
+          "wer": 14.59,
+          "cer": 6.0,
+          "word_errors": 691,
+          "ref_words": 4736
+        },
+        "balbal_v2": {
+          "wer": 13.8,
+          "cer": 5.75,
+          "word_errors": 672,
+          "ref_words": 4868
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 5.07,
+            "cer": 1.2,
+            "word_errors": 60,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 4.35,
+            "cer": 1.02,
+            "word_errors": 53,
+            "ref_words": 1217
+          }
+        },
+        "opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 7.6,
+            "cer": 1.9,
+            "word_errors": 90,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 6.98,
+            "cer": 1.72,
+            "word_errors": 85,
+            "ref_words": 1217
+          }
+        },
+        "noise_0db": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 12.92,
+            "cer": 4.11,
+            "word_errors": 153,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 11.59,
+            "cer": 3.79,
+            "word_errors": 141,
+            "ref_words": 1217
+          }
+        },
+        "noise_0db_opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 32.77,
+            "cer": 16.78,
+            "word_errors": 388,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 32.29,
+            "cer": 16.49,
+            "word_errors": 393,
+            "ref_words": 1217
+          }
+        }
+      }
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "overall": {
+        "clips": 268,
+        "tr_v7": {
+          "wer": 10.2,
+          "cer": 3.63,
+          "word_errors": 483,
+          "ref_words": 4736
+        },
+        "balbal_v2": {
+          "wer": 9.16,
+          "cer": 3.34,
+          "word_errors": 446,
+          "ref_words": 4868
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 3.97,
+            "cer": 0.98,
+            "word_errors": 47,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 3.04,
+            "cer": 0.75,
+            "word_errors": 37,
+            "ref_words": 1217
+          }
+        },
+        "opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 5.74,
+            "cer": 1.55,
+            "word_errors": 68,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 4.93,
+            "cer": 1.34,
+            "word_errors": 60,
+            "ref_words": 1217
+          }
+        },
+        "noise_0db": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 9.71,
+            "cer": 3.23,
+            "word_errors": 115,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 8.63,
+            "cer": 2.92,
+            "word_errors": 105,
+            "ref_words": 1217
+          }
+        },
+        "noise_0db_opus_8kbps": {
+          "clips": 67,
+          "tr_v7": {
+            "wer": 21.37,
+            "cer": 8.75,
+            "word_errors": 253,
+            "ref_words": 1184
+          },
+          "balbal_v2": {
+            "wer": 20.05,
+            "cer": 8.34,
+            "word_errors": 244,
+            "ref_words": 1217
+          }
+        }
+      }
+    }
+  }
+}

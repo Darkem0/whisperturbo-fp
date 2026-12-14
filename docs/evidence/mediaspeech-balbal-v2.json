@@ -1,0 +1,36 @@
+{
+  "benchmark": "ymoslem/MediaSpeech (tr, local dev subset, 252 clips)",
+  "scorer": "balbal-normalizer metrics_v2 (score_fleurs_fixed.py normalize_pair_v2)",
+  "models": {
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "wer": 5.73,
+      "cer": 2.39,
+      "word_errors": 430,
+      "ref_words": 7504
+    },
+    "darkem0/whisperturbo-fp": {
+      "wer": 7.3,
+      "cer": 3.03,
+      "word_errors": 548,
+      "ref_words": 7508
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "wer": 7.78,
+      "cer": 3.61,
+      "word_errors": 584,
+      "ref_words": 7502
+    },
+    "erayyapagci/balbal-v2": {
+      "wer": 9.91,
+      "cer": 4.16,
+      "word_errors": 744,
+      "ref_words": 7507
+    },
+    "selimc/whisper-large-v3-turbo-turkish": {
+      "wer": 31.25,
+      "cer": 22.27,
+      "word_errors": 2344,
+      "ref_words": 7501
+    }
+  }
+}

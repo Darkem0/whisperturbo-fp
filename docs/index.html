@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WhisperTurbo-FP · Türkçe konuşma tanıma ve ses transkripsiyonu</title>
-  <meta name="description" content="WhisperTurbo-FP ile yerel Türkçe konuşma tanıma. Altı testte 4.457 kayıt, FLEURS-TR Fixed’te %3,23 kelime hata oranı ve RTX 5070 Ti üzerinde 553,78× tepe hız.">
+  <title>WhisperTurbo-FP · OpenAI Whisper Large-v3 Turbo için Türkçe yükseltme</title>
+  <meta name="description" content="WhisperTurbo-FP ile OpenAI Whisper Large-v3 Turbo’dan Türkçeye özel bir modele geçin. MediaSpeech’te %54,5 daha düşük kelime hata oranı ve RTX 5070 Ti üzerinde 553,78× tepe hız.">
   <meta name="author" content="Emre Aslan">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="WhisperTurbo-FP · Whisper Large-v3 Turbo ile Türkçe konuşma tanıma">
+  <meta property="og:title" content="WhisperTurbo-FP · OpenAI Whisper Large-v3 Turbo için Türkçe yükseltme">
   <meta property="og:description" content="Türkçe bir kaydı dinleyin, hata oranlarını karşılaştırın ve modeli kendi uygulamanızda çalıştırın.">
-  <meta property="og:image" content="https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/assets/banner_dark.png">
+  <meta property="og:image" content="https://huggingface.co/darkem0/whisperturbo-fp/resolve/maassets/banner_dark.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="540">
   <meta property="og:image:alt" content="WhisperTurbo-FP Türkçe konuşma tanıma modeli ve RTX 5070 Ti üzerinde toplu işlem sonuçları">
@@ -18,15 +18,15 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg:#fbfcfd; --ink:#101c2b; --muted:#45576a; --rule:#ccdae1;
-      --panel:#f0f5f8; --accent:#006d64; --wash:#e1f6f1; --on:#fff;
-      --paper:#fff; --warn:#a45207; --focus:#0876cb;
+      --bg:#FAF9F5; --ink:#141413; --muted:#525049; --rule:#DFDAD0;
+      --panel:#F3F1EA; --accent:#D97757; --wash:#F5E6DF; --on:#FAF9F5;
+      --paper:#FAF9F5; --warn:#8C5A3C; --focus:#D97757;
     }
     @media (prefers-color-scheme:dark) {
       :root {
-        --bg:#0b1320; --ink:#f3f8fc; --muted:#b9cad9; --rule:#304359;
-        --panel:#152335; --accent:#69e7d4; --wash:#103039; --on:#062321;
-        --paper:#101c2c; --warn:#fac475; --focus:#72c6ff;
+        --bg:#141413; --ink:#FAF9F5; --muted:#B5B0A5; --rule:#383631;
+        --panel:#1D1D1B; --accent:#D97757; --wash:#2A211D; --on:#141413;
+        --paper:#1D1D1B; --warn:#C9A882; --focus:#D97757;
       }
     }
     * { box-sizing:border-box }
@@ -54,6 +54,7 @@
     .lead { font-size:clamp(1.1rem,1.75vw,1.36rem); line-height:1.5; color:var(--ink); max-width:64ch }
     .kicker,caption { font:650 .85rem/1.45 ui-monospace,monospace; color:var(--accent); letter-spacing:.045em }
     .kicker { text-transform:uppercase }
+    .hero .kicker { text-transform:none }
     main > section { margin-top:clamp(3rem,6vw,5.5rem); padding-top:clamp(2rem,4vw,3.5rem); border-top:1px solid var(--rule) }
     .card { padding:clamp(1.15rem,2.5vw,2rem); background:var(--panel); border-radius:1.1rem }
     .sample h2 { margin:0 0 1rem; font-size:1.15rem; letter-spacing:-.02em }
@@ -65,10 +66,9 @@
     .primary { color:var(--on); background:var(--accent); border-color:var(--accent) }
     .button:hover { text-decoration:underline }
     figure { margin:1.6rem 0 }
-    main > figure:first-child { margin:0 }
-    figure a, picture, img { display:block }
+    figure > a, img { display:block }
     img { width:100%; height:auto; border-radius:1rem }
-    figure a:hover { outline:2px solid var(--accent); border-radius:1rem }
+    figure > a:hover { outline:2px solid var(--accent); border-radius:1rem }
     figcaption { margin-top:.75rem; max-width:90ch }
     .scroll { overflow-x:auto; margin:1.6rem 0; border-block:1px solid var(--rule) }
     table { width:100%; border-collapse:collapse; font-size:.94rem; font-variant-numeric:tabular-nums; overflow-wrap:normal }
@@ -81,24 +81,41 @@
     tbody th { font-weight:550; min-width:9rem; overflow-wrap:break-word }
     td,.ci tbody th { white-space:nowrap }
     .formats td { white-space:normal; min-width:10rem }
-    .ours,.win { background:var(--wash) }
-    .ours,.win strong,.win td:last-child { color:var(--accent); font-weight:680 }
+    .ours { background:var(--wash); color:var(--accent); font-weight:680 }
     .ci tbody tr:nth-child(3n+1) { border-top:2px solid var(--rule) }
-    .notice { border-inline-start:3px solid var(--warn); padding:.25rem 0 .25rem 1.2rem; color:var(--ink) }
-    details { border-block:1px solid var(--rule); margin:1.75rem 0 }
+    details { border-top:1px solid var(--rule) }
     summary { color:var(--accent); font-weight:620; cursor:pointer; padding:1rem 0 }
-    .estimate { display:flex; gap:1.25rem 2rem; flex-wrap:wrap; align-items:center; padding:1.4rem; border-radius:.85rem; background:var(--wash); margin:1.55rem 0 1rem }
-    .estimate label { display:grid; gap:.35rem; font-size:.88rem; font-weight:630; max-width:100% }
-    select { color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:.45rem; padding:.55rem; font:1rem system-ui; width:100%; max-width:100% }
+    .estimate:not([hidden]) { display:flex; gap:1.25rem 2rem; flex-wrap:wrap; align-items:center; padding:1.4rem; border-radius:.85rem; background:var(--wash); margin:1.55rem 0 1rem }
+    .estimate label { min-width:0; display:grid; gap:.35rem; font-size:.88rem; font-weight:630; max-width:100% }
+    select { min-width:0; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:.45rem; padding:.55rem; font:1rem system-ui; width:100%; max-width:100% }
     output { font-size:clamp(1.8rem,3vw,2.7rem); color:var(--accent); font-weight:650; letter-spacing:-.045em; font-variant-numeric:tabular-nums }
-    .routes div { display:grid; grid-template-columns:1fr 3fr; gap:1rem; padding:1rem 0; border-top:1px solid var(--rule) }
-    dt { font-weight:650 }
-    dd { margin:0; color:var(--muted) }
-    pre { white-space:pre-wrap; background:var(--bg); font-size:.93rem; border-radius:.6rem; padding:1rem }
+
+    .resources { font-size:.94rem; margin:1rem 0 2rem }
+    .resources p { max-width:none }
+    .sample { border-top:4px solid var(--accent) }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1.9rem 0 }
+    .metrics div { border-top:1px solid var(--rule); padding:.8rem 0; color:var(--muted); font-size:.96rem }
+    .metrics strong { display:block; color:var(--accent); line-height:1.25; letter-spacing:-.045em; font-size:clamp(1.9rem,4vw,3.25rem); font-weight:670 }
+    .metrics span { display:block; font-size:.83rem }
+    pre { margin:.55rem 0 1.4rem; white-space:pre; overflow:auto; background:var(--panel); font-size:.9rem; border-radius:.6rem; padding:1rem; line-height:1.6 }
+    pre code { color:var(--ink) }
+    .copy { padding:.3rem .8rem; font-size:.82rem }
+    details[open] { margin-bottom:1rem }
+    details > p:first-of-type { margin-top:0 }
+    .formats code { white-space:nowrap }
+    .formats th code { white-space:normal; overflow-wrap:anywhere }
+    .scroll + details { margin-top:1rem }
+    #integrations ~ h3 { margin-top:2rem }
+    @media (max-width:38rem) {
+      .metrics { grid-template-columns:1fr; gap:0 }
+      .metrics div { display:grid; grid-template-columns:7rem 1fr; align-items:center; column-gap:1rem }
+      .metrics strong { grid-row:1/3 }
+      .metrics span { grid-column:2 }
+    }
     footer { border-top:1px solid var(--rule); margin-top:4rem }
     @media (max-width:54rem) {
-      .hero,.routes div { grid-template-columns:minmax(0,1fr) }
-      .routes div { gap:.4rem }
+      .hero { grid-template-columns:minmax(0,1fr) }
+
       nav { gap:.5rem 1rem; font-size:.88rem }
       td,th { padding:.65rem .7rem }
       .estimate label { width:100% }
@@ -116,44 +133,79 @@
       <nav aria-label="Ana menü">
         <a href="#speed">Hız</a>
         <a href="#benchmarks">Testler</a>
-        <a href="#confidence">Güven aralıkları</a>
-        <a href="#serving">Donanım</a>
+        <a href="#formats">Formatlar</a>
+        <a href="#integrations">Entegrasyonlar</a>
         <a href="#quickstart">Hızlı başlangıç</a>
         <a href="https://huggingface.co/darkem0/whisperturbo-fp">Hugging Face ↗</a>
       </nav>
     </header>
 
     <main id="main" tabindex="-1">
-      <figure><a href="assets/banner_light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.png"><img src="assets/banner_light.png" width="1280" height="540" fetchpriority="high" alt="WhisperTurbo-FP · Türkçe konuşma tanıma · Apache-2.0"></picture></a></figure>
       <div class="hero">
         <div>
-          <div class="kicker">Emre Aslan &nbsp; / &nbsp; Apache-2.0</div>
-          <h1>Türkçe konuşmayı kendi cihazınızda yazıya dökün</h1>
-          <p class="lead">WhisperTurbo-FP, FLEURS-TR Fixed’te %3,23 kelime hata oranıyla dokuz açık model arasında ilk sırada. Ayrı bir hız testinde tek bir RTX 5070 Ti ile 18 dakikalık sesi 1,9502 saniyede işledi.</p>
-          <p>Dikte, altyazı ve toplu transkripsiyon için Whisper large-v3-turbo’nun Türkçeye uyarlanmış sürümü. Yerel kullanımda dakika başına API ücreti yoktur. Donanım ve elektrik giderleri size aittir.</p>
+          <div class="kicker">WhisperTurbo-FP &nbsp; / &nbsp; Apache-2.0</div>
+          <h1>Whisper Large-v3 Turbo’yu Türkçe için yükseltin</h1>
+          <p class="lead">WhisperTurbo-FP, OpenAI Whisper Large-v3 Turbo’ya göre kelime hata oranını MediaSpeech’te <strong>%54,5</strong>, μ-Bench TR-v7’de <strong>%56,4</strong> düşürdü.</p>
+          <p>Transformers’ta model ve işlemci kimliğini <code>darkem0/whisperturbo-fp</code> olarak değiştirin. Aynı 809 milyon parametreli mimariyle dikte, altyazı ve toplu ses çözümlemeye devam edin. Yerel kullanımda API ücreti yoktur. Donanım ve elektrik giderleri size aittir.</p>
           <div class="actions">
             <a class="button primary" href="#quickstart">Modeli çalıştır</a>
-            <a class="button" href="https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo">Demoyu aç ↗</a>
+            <a class="button" href="#integrations">Entegrasyonları aç</a>
           </div>
         </div>
         <section class="sample card" aria-labelledby="sample">
           <h2 id="sample">Türkçe ses örneği</h2>
           <audio controls preload="metadata" aria-labelledby="sample" aria-describedby="transcript">
-            <source src="sample_tr.wav" type="audio/wav">
-            <a href="sample_tr.wav">Ses kaydını indir</a>
+            <source src="../sample_tr.wav" type="audio/wav">
+            <a href="../sample_tr.wav">Ses kaydını indir</a>
           </audio>
           <blockquote id="transcript">Yapıları kazıyarak ya da duvar yazısı yazarak onlara saygısızlık etmeyin.</blockquote>
-          <p class="note">Önceden kaydedilmiş bu örneğin metni, üç dönüştürülmüş modelin çıktısıyla birebir eşleşti.</p>
-          <a href="sample_tr.wav" download>WAV dosyasını indir</a> · <a href="SAMPLE_ATTRIBUTION.md">Kaynak ve lisans</a>
+          <p class="note">Önceden kaydedilmiş bu örneğin metni, dört CPU kontrolünde de model çıktısıyla birebir eşleşti.</p>
+          <a href="../sample_tr.wav" download>WAV dosyasını indir</a> · <a href="../SAMPLE_ATTRIBUTION.md">Kaynak ve lisans</a>
         </section>
       </div>
 
-      <section aria-labelledby="speed">
-      <div class="kicker">01 &nbsp; / &nbsp; Performans</div>
-      <h2 id="speed">Hız ve doğruluk</h2>
-      <p class="lead">En hızlı ayarda saniyede <strong>9,23 dakikalık ses</strong> işlendi. Bu hız korunursa beş dakikalık bir görüşme 0,542 saniye, bir saatlik ses ise 6,50 saniye sürer.</p>
-      <figure><a href="assets/pareto-speed-accuracy.png"><img src="assets/pareto-speed-accuracy.png" width="1200" height="620" loading="lazy" alt="Aynı bilgisayarda ölçülen hız ve beş testin ortalama kelime hata oranı. FP en yüksek hıza, TurkMedSTT General en düşük ortalama hata oranına ulaştı."></a><figcaption>Grafik, μ-Bench dışındaki beş testin (3.611 kayıt) ağırlıksız WER ortalamasını gösteriyor. Manas CPU’da, diğer modeller GPU’da çalıştı. Her nokta farklı bir grup boyutunu veya iş yükünü temsil edebilir.</figcaption></figure>
-      <p><a href="../evidence/throughput-5070ti.json">RTX 5070 Ti ölçümünde</a> FP16, SDPA, dinamik önbellek ve tek ışınla 36 parça (1.080 saniye) işlendi. Tepe hız <strong>553,78×</strong>, en yüksek bellek kullanımı <strong>3.212,68 MiB (3,14 GiB)</strong> oldu. Aynı 540 saniyelik iş yükünde ve 18’li grupta temel Turbo 518,71×, FP 477,09× hıza ulaştı.</p>
+<div class="resources">
+<p><a href="https://huggingface.co/spaces/darkem0/whisperturbo-fp-demo">Showcase Space · Demoyu açın</a> · <a href="https://huggingface.co/spaces/darkem0/turkish-asr-leaderboard">Turkish ASR Leaderboard</a> · <a href="https://huggingface.co/collections/darkem0/fp-fast-and-performance-turkish-whisper-turbo-6b20307511df66977d012233">FP Collection</a></p>
+</div>
+<div class="metrics">
+  <div><strong>%3,23</strong>FLEURS-TR Fixed<span>WER · 9 açık model arasında birinci</span></div>
+  <div><strong>%32,85</strong>RTT Multi-Party<span>WER · 4 açık model arasında birinci</span></div>
+  <div><strong>553,78×</strong>RTX 5070 Ti<span>Tepe hız · 3,14 GiB VRAM</span></div>
+</div>
+<figure><a href="assets/benchmark-whisper-upgrade.png"><img src="assets/benchmark-whisper-upgrade.png" width="1280" height="610" loading="lazy" alt="Drop-In Turkish Upgrade Over OpenAI Whisper Large-v3 Turbo"></a>
+<figcaption>Beş testte de FP’nin kelime hata oranı daha düşük. Bu grafik ve hız grafiği FLEURS için <a href="evidence/paired-bootstrap-10k.json">eşleştirilmiş testteki</a> %3,56 Turbo değerini kullanıyor. <a href="evidence/fleurs-tr-fixed.json">Dokuz modelin yer aldığı tabloda</a> ve API grafiğinde bu değer %3,28. FP her ikisinde de %3,23. μ-Bench için <a href="evidence/mubench-846.json">ana TR-v7 tablosu</a> kullanıldı.</figcaption></figure>
+
+<section aria-labelledby="speed">
+<div class="kicker">01 &nbsp; / &nbsp; Performans</div>
+<h2 id="speed">Aynı bilgisayarda GPU hızı ve doğruluk</h2>
+<p class="lead">WhisperTurbo-FP iki grafikte de sağ üstte. Gösterilen modeller arasında en yüksek tepe hızına ve her iki testte en düşük kelime hata oranına ulaştı.</p>
+<figure><a href="assets/pareto-speed-accuracy.png"><img src="assets/pareto-speed-accuracy.png" width="1268" height="600" loading="lazy" alt="RTX 5070 Ti · FLEURS-TR Fixed %3,23 ve RTT Multi-Party %32,85 WER"></a>
+<figcaption>Hız ve doğruluk ayrı ölçüldü. CPU ölçümü aynı bilgisayarda yapıldı. A100 değeri kısa İngilizce kayıtlarla yapılan ayrı bir çalışmadan alındı.</figcaption></figure>
+<div class="scroll" role="region" aria-label="Her modelin ölçülen en yüksek hızı · RTFx" tabindex="0">
+<table>
+<caption>Her modelin ölçülen en yüksek hızı · RTFx</caption>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">Aynı RTX 5070 Ti · GPU hızı</th>
+<th scope="col">Grup · ses</th>
+<th scope="col">Tepe VRAM</th>
+<th scope="col">5 dk / 1 sa (tahmin)</th>
+<th scope="col">Diğer donanım</th>
+</tr>
+</thead>
+<tbody>
+<tr class="ours"><th scope="row"><strong>WhisperTurbo-FP</strong></th><td><strong>553.78×</strong></td><td>36 · 1,080 s</td><td><strong>3.14 GiB</strong></td><td>0.542 s / 6.50 s</td><td>—</td></tr>
+<tr><th scope="row">Whisper large-v3-turbo</th><td>518.71×</td><td>18 · 540 s</td><td>2.34 GiB</td><td>0.578 s / 6.94 s</td><td>—</td></tr>
+<tr><th scope="row">turkmedstt_general (1.55B)</th><td>197.65×</td><td>12 · 540 s</td><td>5.98 GiB</td><td>1.518 s / 18.21 s</td><td>—</td></tr>
+<tr><th scope="row">Whisper large-v3 (1.55B)</th><td>196.13×</td><td>12 · 540 s</td><td>5.98 GiB</td><td>1.530 s / 18.36 s</td><td>—</td></tr>
+<tr><th scope="row">Qwen3-ASR-1.7B</th><td>—</td><td>—</td><td>—</td><td>—</td><td><a href="https://www.isca-archive.org/interspeech_2026/srivastav26_interspeech.pdf#page=3">~148× · A100</a></td></tr>
+<tr><th scope="row">balbal-v2-manas</th><td>—</td><td>1 · 540 s</td><td>—</td><td>—</td><td>98.55× · CPU 16T</td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="evidence/throughput-5070ti.json">RTX 5070 Ti testinde</a> FP, 18 dakikalık sesi <strong>1,9502 saniyede</strong> işledi (FP16, SDPA, tek ışın, dinamik önbellek). Bu hızda 5 dakikalık görüşme <strong>0,542 saniye</strong>, 1 saatlik kayıt <strong>6,50 saniye</strong> sürer. 1,55 milyar parametreli Large-v3 ile karşılaştırıldığında tepe hız 2,8 katına çıktı ve bellek kullanımı yaklaşık yarıya indi.</p>
+<p><strong>Aynı grup boyutunda sonuç değişiyor.</strong> 540 saniyelik seste 18’li gruplarla FP 477,09×, Turbo 518,71× hıza ulaştı. 12’li gruplarda FP 461,68×, Large-v3 196,13× hızında çalıştı.</p>
       <div class="estimate" id="estimate" hidden>
         <label>Ses süresi
           <select id="duration">
@@ -168,12 +220,12 @@
             <option value="444.61">FP16 · 8 parça · 444.61× (540 s)</option>
             <option value="461.68">FP16 · 12 parça · 461.68× (540 s)</option>
             <option value="477.09">FP16 · 18 parça · 477.09× (540 s)</option>
-            <option value="497.03">FP16 · 18 parça · 497.03× (1,080 s)</option>
-            <option value="528.34">FP16 · 24 parça · 528.34× (1,080 s)</option>
-            <option value="516.47">FP16 · 32 parça · 516.47× (1,080 s)</option>
-            <option value="553.78" selected>FP16 · 36 parça · 553.78× (1,080 s)</option>
-            <option value="464.50">BF16 · 18 parça · 464.50× (1,080 s)</option>
-            <option value="461.91">BF16 · 36 parça · 461.91× (1,080 s)</option>
+            <option value="497.03">FP16 · 18 parça · 497.03× (1.080 s)</option>
+            <option value="528.34">FP16 · 24 parça · 528.34× (1.080 s)</option>
+            <option value="516.47">FP16 · 32 parça · 516.47× (1.080 s)</option>
+            <option value="553.78" selected>FP16 · 36 parça · 553.78× (1.080 s)</option>
+            <option value="464.50">BF16 · 18 parça · 464.50× (1.080 s)</option>
+            <option value="461.91">BF16 · 36 parça · 461.91× (1.080 s)</option>
           </select>
         </label>
         <label>Tahmini işlem süresi
@@ -203,195 +255,314 @@
         </table>
       </div>
       </details>
-      <div class="scroll" role="region" aria-label="Hız ve doğruluk karşılaştırması · B, grup boyutunu gösterir" tabindex="0">
-        <table>
-          <caption>Hız ve doğruluk karşılaştırması · B, grup boyutunu gösterir</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">FLEURS-TR Fixed WER</th><th scope="col">Aynı bilgisayarda ölçülen hız</th><th scope="col">Yayımlanmış referans hızları</th></tr></thead>
-          <tbody>
-            <tr class="ours"><th scope="row"><strong>WhisperTurbo-FP</strong></th><td><strong>3.23%</strong></td><td><strong>553.78×</strong> · GPU · B36 · 1,080 s</td><td>—</td></tr>
-            <tr><th scope="row">Whisper large-v3-turbo</th><td>3.28%</td><td>518.71× · GPU · B18</td><td>1.6×</td></tr>
-            <tr><th scope="row">turkmedstt_general (1.55B)</th><td>3.34%</td><td>197.65× · GPU · B12</td><td>—</td></tr>
-            <tr><th scope="row">Whisper large-v3 (1.55B)</th><td>—</td><td>196.13× · GPU · B12</td><td>0.9×</td></tr>
-            <tr><th scope="row">balbal-v2-manas</th><td>3.24%</td><td>98.55× · CPU 16T · B1</td><td>123×</td></tr>
-            <tr><th scope="row">balbal-v2</th><td>4.38%</td><td>—</td><td>236×</td></tr>
-            <tr><th scope="row">UfakZeka Kulak</th><td>—</td><td>—</td><td>152×</td></tr>
-            <tr><th scope="row">Duyu-small</th><td>—</td><td>—</td><td>30×</td></tr>
-            <tr><th scope="row">Seda v0.2</th><td>5.34%</td><td>—</td><td>19×</td></tr>
-            <tr><th scope="row">MihuAI STT-v2</th><td>4.47%</td><td>—</td><td>16×</td></tr>
-            <tr><th scope="row">Qwen3-ASR 1.7B</th><td>5.75%</td><td>—</td><td>0.8× CPU / ~148× A100</td></tr>
-            <tr><th scope="row">omniASR LLM 7B</th><td>4.48%</td><td>—</td><td>&lt;1×</td></tr>
-            <tr><th scope="row">omniASR CTC 7B</th><td>—</td><td>—</td><td>2.4×</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Yerel ölçümlerde yalnız FP’nin tepe hızı 1.080 saniyelik sesle, diğerleri 540 saniyeyle alındı. Her iki 1,55 milyar parametreli model de yaklaşık 6,0 GiB kullandı. Çizgi, ilgili ölçümün bulunmadığını gösterir.</p>
-      <p class="note"><a href="https://huggingface.co/datasets/erayyapagci/balbal-evals">erayyapagci/balbal-evals</a> ve <a href="https://huggingface.co/erayyapagci/balbal-v2-manas">Manas model kartı</a> CPU hızlarını Ryzen AI Max+ 395 üzerinde 8 iş parçacığı, grup boyutu 1 ve 100 kayıtla raporlar. Bazı sonuçlar oturumlar arasında ölçeklenip yuvarlandı. Qwen için ek GPU değeri <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">HF Open ASR Leaderboard</a> çalışmasındaki <a href="https://www.isca-archive.org/interspeech_2026/srivastav26_interspeech.pdf#page=3">kısa İngilizce kayıtlarla yapılan A100 testine</a> aittir. Farklı donanım ve iş yüklerinin hızlarını doğrudan karşılaştırmayın.</p>
-      </section>
+<details>
+<summary>Yalnızca CPU ile ölçülen referans hızları</summary>
+<p><a href="https://huggingface.co/datasets/erayyapagci/balbal-evals">Yayımlanan değerler</a> Ryzen AI Max+ 395, 8 iş parçacığı, tekli grup ve 100 kayda dayanır. Bazı değerler ölçeklenip yuvarlandı.</p>
+<p>balbal-v2 236× · UfakZeka Kulak 152× · Duyu-small 30× · Seda v0.2 19× · MihuAI STT-v2 16×.</p>
+</details>
+</section>
 
-      <section aria-labelledby="benchmarks">
-      <div class="kicker">02 &nbsp; / &nbsp; Değerlendirme</div>
-      <h2 id="benchmarks">Altı testte 4.457 Türkçe kayıt</h2>
-      <figure><a href="assets/at_a_glance_light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/at_a_glance_dark.png"><img src="assets/at_a_glance_light.png" width="1280" height="260" loading="lazy" alt="FLEURS-TR Fixed’te %3,23, Speech-MASSIVE’de %7,24 ve MediaSpeech’te %7,30 kelime hata oranı. RTX 5070 Ti üzerinde 553,78× tepe hız."></picture></a></figure>
-      <p><a href="../evidence/split-hygiene.json">Örtüşme kontrolünde</a> hiçbir ses dosyası veya beş kelimelik dizi eşleşmedi. MediaSpeech’te seslerin SHA-256 değerleri, diğer testlerde dosyalar karşılaştırıldı. Farklı yöntemlerle puanlanan her kayıt bir kez sayıldı. TurkSpeak’te aynı 67 kaydın dört akustik sürümü ayrı ayrı sayıldı.</p>
-      <figure><a href="assets/benchmark-5suite.png"><img src="assets/benchmark-5suite.png" width="1280" height="560" loading="lazy" alt="Altı değerlendirme için kayıt sayıları ve hata oranları aşağıdaki tabloda yer alıyor."></a></figure>
-      <p>Kelime hata oranı (WER) ve karakter hata oranı (CER) düştükçe doğruluk artar. İlk iki oran Balbal-v2 (<code>balbal-normalizer</code> paketindeki <code>metrics_v2</code>) ile hesaplandı. FLEURS-TR Fixed’te düzeltilmiş referanslar ve alternatif yazımlar kullanıldı. Son iki sütunda <code>tr_benchmark_v7</code> sonuçları var.</p>
-      <div class="scroll" role="region" aria-label="WhisperTurbo-FP · sonuç dosyalarını açmak için test adını seçin" tabindex="0">
-        <table>
-          <caption>WhisperTurbo-FP · sonuç dosyalarını açmak için test adını seçin</caption>
-          <thead><tr><th scope="col">Test</th><th scope="col">Kayıt</th><th scope="col">WER</th><th scope="col">CER</th><th scope="col">TR-v7 WER</th><th scope="col">TR-v7 CER</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href="../evidence/fleurs-tr-fixed.json">FLEURS-TR Fixed</a></th><td>743</td><td>3.23%</td><td>0.89%</td><td>—</td><td>—</td></tr>
-            <tr><th scope="row"><a href="../evidence/speech-massive-1892.json">Speech-MASSIVE</a></th><td>1.892</td><td>7.24%</td><td>2.04%</td><td>10.68%</td><td>2.36%</td></tr>
-            <tr><th scope="row"><a href="../evidence/mediaspeech-balbal-v2.json">MediaSpeech-252</a></th><td>252</td><td>7.30%</td><td>3.03%</td><td>—</td><td>—</td></tr>
-            <tr><th scope="row"><a href="../evidence/turkspeak-robustness-268.json">TurkSpeak-67</a></th><td>268</td><td>13.15%</td><td>5.04%</td><td>14.08%</td><td>5.26%</td></tr>
-            <tr><th scope="row"><a href="../evidence/rtt-holdout-456.json">RTT Holdout</a></th><td>456</td><td>32.85%</td><td>22.00%</td><td>33.31%</td><td>22.21%</td></tr>
-            <tr><th scope="row"><a href="../evidence/mubench-846.json">μ-Bench Türkçe</a></th><td>846</td><td>10.05%</td><td>4.86%</td><td>18.30%</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <nav aria-label="Test ayrıntıları">
-        <a href="#mubench">μ-Bench</a><a href="#massive-rtt">TurkSpeak ve RTT</a><a href="#fleurs">FLEURS</a><a href="#massive">Speech-MASSIVE</a><a href="#mediaspeech">MediaSpeech</a>
-      </nav>
-      <h3 id="mubench">Telefon görüşmelerinde yerel modeller ve ücretli API’ler</h3>
-      <p class="lead"><a href="../evidence/mubench-846.json">μ-Bench’teki 846 Türkçe telefon kaydında</a> FP, TR-v7 ile beş model arasında ilk sırada. Kelime hata oranı temel Turbo’ya göre %41,95’ten %18,30’a düştü. Bu, göreli olarak %56,38 azalma demek.</p>
-      <figure><a href="assets/benchmark-api-league.png"><img src="assets/benchmark-api-league.png" width="1284" height="640" loading="lazy" alt="FLEURS-TR Fixed ve μ-Bench için açık modeller ve ücretli API’ler. Telefon sonuçlarında farklı puanlama yöntemleri kullanıldı."></a><figcaption>Grafiğin sağında resmî μ-Bench puanları ile FP’nin Balbal-v2 sonucu yan yana gösteriliyor. İki yöntem farklı olduğu için bu grafik doğrudan bir sıralama sunmaz.</figcaption></figure>
-      <p><a href="https://github.com/sierra-research/mu-bench/blob/main/results/leaderboard.json">Sierra’nın sonuçlarında</a> ve <a href="https://huggingface.co/datasets/erayyapagci/balbal-evals">Balbal değerlendirmelerinde</a> resmî yöntemle ölçülen WER değerleri OpenAI GPT-4o-Mini-Transcribe için %12,8, Deepgram Nova-3 için %13,4, Azure Speech-v1 için %14,0, Qwen3-ASR 1.7B (Modal) için %14,8, Duyu-small için %15,7, xAI Grok-STT için %15,9 ve Whisper large-v3 için %16,7.</p>
-      <div class="scroll" role="region" aria-label="μ-Bench Türkçe · aynı 846 kayıtta iki yöntem" tabindex="0">
-        <table>
-          <caption>μ-Bench Türkçe · aynı 846 kayıtta iki yöntem</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">Balbal-v2 WER</th><th scope="col">Balbal-v2 CER</th><th scope="col">TR-v7 WER</th></tr></thead>
-          <tbody>
-            <tr class="ours"><th scope="row">WhisperTurbo-FP</th><td>10.05%</td><td>4.86%</td><td>18.30%</td></tr>
-            <tr><th scope="row">balbal-v2-manas</th><td>8.55%</td><td>4.56%</td><td>18.51%</td></tr>
-            <tr><th scope="row">balbal-v2</th><td>9.53%</td><td>5.05%</td><td>19.58%</td></tr>
-            <tr><th scope="row">TurkMedSTT General</th><td>9.73%</td><td>4.71%</td><td>31.16%</td></tr>
-            <tr><th scope="row">Ham Turbo</th><td>68.13%</td><td>51.60%</td><td>41.95%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Balbal-v2 ile en düşük WER, Manas’a ait. Balbal’ın yerleşik ters metin normalleştirmesi (ITN) sesli okunan e-posta adreslerini <code>@</code> ve <code>.</code> gibi simgelerle yazabilirken ham dökümde bu işaretlerin okunuşları kalabilir.</p>
+<section aria-labelledby="benchmarks">
+<div class="kicker">02 &nbsp; / &nbsp; Değerlendirme</div>
+<h2 id="benchmarks">Türkçe telefon görüşmelerinde doğruluk</h2>
+<h3 id="mubench">μ-Bench · 846 kayıt</h3>
+<p class="lead">WhisperTurbo-FP, TR-v7 ile <strong>%18,30 WER</strong> elde ederek beş model arasında birinci oldu. <a href="evidence/fp_tr_normalizer.py">Simetrik FP-TR-Spoken</a> ile hata oranı <strong>%9,11</strong>.</p>
+<div class="scroll" role="region" aria-label="μ-Bench · aynı kayıtlar, iki puanlama yöntemi" tabindex="0">
+<table>
+<caption>μ-Bench · aynı kayıtlar, iki puanlama yöntemi</caption>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">TR-v7 WER</th>
+<th scope="col">FP-Spoken WER</th>
+<th scope="col">FP-Spoken CER</th>
+</tr>
+</thead>
+<tbody>
+<tr class="ours"><th scope="row"><strong>WhisperTurbo-FP</strong></th><td>18.30%</td><td>9.11%</td><td>5.08%</td></tr>
+<tr><th scope="row">balbal-v2-manas</th><td>18.51%</td><td>8.94%</td><td>4.83%</td></tr>
+<tr><th scope="row">balbal-v2</th><td>19.58%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">turkmedstt_general</th><td>31.16%</td><td>9.43%</td><td>4.98%</td></tr>
+<tr><th scope="row">Raw Turbo</th><td>41.95%</td><td>70.74%</td><td>54.51%</td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="evidence/paired-bootstrap-10k.json">Eşleştirilmiş testte</a> FP-Spoken farkları hem Manas (%8,94) hem de turkmedstt_general (%9,43) için istatistiksel olarak anlamlı çıkmadı. İlk fark +0,17 yüzde puan (%95 güven aralığı −0,69 ile +1,03), ikincisi −0,32 yüzde puan (−1,10 ile +0,45).</p>
+<p><strong>Yöntem.</strong> Kelime (WER) ve karakter (CER) hata oranlarında düşük değer daha iyidir. TR-Norm, <code>balbal-normalizer</code> paketindeki <code>metrics_v2</code> yöntemini kullanır. FLEURS Fixed alternatif yazımları kabul eder. TR-v7, <code>tr_benchmark_v7</code> yöntemidir. FP-Spoken hem referanstan hem model çıktısından <code>nokta</code>, <code>@</code> ve <code>com</code> gibi öğeleri kaldırır. Bu yüzden e-posta adresinin birebir doğru yazılıp yazılmadığını ölçmez. Puanlama kodu ayrıca <code>score_fleurs_fixed</code> modülünü gerektirir. Çizgi, sonuç bildirilmediğini gösterir.</p>
+<details>
+<summary>μ-Bench · ek TR-Norm sonuçları</summary>
+<p><a href="evidence/mubench-846.json">Ham sonuçlar · <code>balbal_metrics_v2</code></a></p>
+<div class="scroll" role="region" aria-label="μ-Bench · TR-Norm" tabindex="0">
+<table>
+<caption>μ-Bench · TR-Norm</caption>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">TR-Norm WER</th>
+<th scope="col">TR-Norm CER</th>
+</tr>
+</thead>
+<tbody>
+<tr class="ours"><th scope="row"><strong>WhisperTurbo-FP</strong></th><td>10.05%</td><td>4.86%</td></tr>
+<tr><th scope="row">balbal-v2-manas</th><td>8.55%</td><td>4.56%</td></tr>
+<tr><th scope="row">balbal-v2</th><td>9.53%</td><td>5.05%</td></tr>
+<tr><th scope="row">turkmedstt_general</th><td>9.73%</td><td>4.71%</td></tr>
+<tr><th scope="row">Raw Turbo</th><td>68.13%</td><td>51.60%</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<h3>API ücreti ödemeden yerel ses tanıma</h3>
+<figure><a href="assets/benchmark-api-league.png"><img src="assets/benchmark-api-league.png" width="1284" height="640" loading="lazy" alt="In the League of Paid APIs — at Zero API Cost · μ-Bench FP-TR-Spoken %9,11 WER"></a>
+<figcaption>API sonuçları farklı puanlama yöntemleri kullanıyor. Grafikteki %24,65 Turbo değeri ile yerel FP-Spoken testindeki %70,74 farklı ölçümler.</figcaption></figure>
+<p>FP’nin %9,11’lik sonucu, grafikteki Whisper large-v3 değerinin (%16,7) ve <a href="https://github.com/sierra-research/mu-bench/blob/main/results/leaderboard.json">Sierra’nın Türkçe için yayımladığı</a> şu oranların altında kalıyor.</p>
+<p>ElevenLabs Scribe-v2 %9,4, GPT-4o-Mini-Transcribe %12,8, Deepgram Nova-3 %13,4, Azure Speech %14,0, Qwen3-ASR 1.7B (Modal) %14,8, Grok-STT %15,9.</p>
+<p><strong>Doğrudan karşılaştırma için aynı yöntemle hesaplanan sonuçları kullanın.</strong></p>
+<h3>Altı testte 4.457 Türkçe kayıt</h3>
+<figure><a href="assets/benchmark-5suite.png"><img src="assets/benchmark-5suite.png" width="1280" height="560" loading="lazy" alt="WhisperTurbo-FP · altı Türkçe ses testi ve RTX 5070 Ti tepe hızı"></a>
+<figcaption>Altıncı test olan TurkSpeak, 67 kaydın dörder sürümünü içerir. Farklı yöntemlerle puanlanan her sürüm yalnızca bir kez sayıldı.</figcaption></figure>
+<figure><a href="assets/benchmark-multidomain.png"><img src="assets/benchmark-multidomain.png" width="1280" height="560" loading="lazy" alt="FLEURS, MediaSpeech ve μ-Bench Çok Alanlı Karşılaştırma · WhisperTurbo-FP FLEURS TR-v1 ve μ-Bench TR-v7'de #1"></a>
+<figcaption>Çok alanlı WER karşılaştırması: FLEURS TR-v1 (%5,26), MediaSpeech TR-v1 (%8,42) ve μ-Bench TR-v7 (%18,30).</figcaption></figure>
+<figure><a href="assets/benchmark-fleurs-fixed.png"><img src="assets/benchmark-fleurs-fixed.png" width="1280" height="560" loading="lazy" alt="FLEURS-TR Fixed (743 klip) — 9 Açık Model Liderlik Tablosu · WhisperTurbo-FP #1 (%3,23 WER)"></a>
+<figcaption>FLEURS-TR Fixed (743 klip) üzerinde 9 açık ağırlıklı model sıralaması: WhisperTurbo-FP %3,23 WER ve %0,89 CER ile birinci sırada.</figcaption></figure>
+<div class="scroll" role="region" aria-label="WhisperTurbo-FP · sonuç dosyası için test adını seçin" tabindex="0">
+<table>
+<caption>WhisperTurbo-FP · sonuç dosyası için test adını seçin</caption>
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">Kayıt</th>
+<th scope="col">Yöntem</th>
+<th scope="col">WER</th>
+<th scope="col">CER</th>
+<th scope="col">TR-v7 WER</th>
+<th scope="col">TR-v7 CER</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><a href="evidence/fleurs-tr-fixed.json">FLEURS-TR Fixed</a></th><td>743</td><td>Fixed</td><td>3.23%</td><td>0.89%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="evidence/speech-massive-1892.json">Speech-MASSIVE</a></th><td>1,892</td><td>TR-Norm</td><td>7.24%</td><td>2.04%</td><td>10.68%</td><td>2.36%</td></tr>
+<tr><th scope="row"><a href="evidence/mediaspeech-balbal-v2.json">MediaSpeech</a></th><td>252</td><td>TR-Norm</td><td>7.30%</td><td>3.03%</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="evidence/mubench-846.json">μ-Bench Turkish</a></th><td>846</td><td>FP-Spoken</td><td>9.11%</td><td>5.08%</td><td>18.30%</td><td>—</td></tr>
+<tr><th scope="row"><a href="evidence/rtt-holdout-456.json">RTT Multi-Party</a></th><td>456</td><td>TR-Norm</td><td>32.85%</td><td>22.00%</td><td>33.31%</td><td>22.21%</td></tr>
+<tr><th scope="row"><a href="evidence/turkspeak-robustness-268.json">TurkSpeak-67</a></th><td>268</td><td>TR-Norm</td><td>13.15%</td><td>5.04%</td><td>14.08%</td><td>5.26%</td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="evidence/split-hygiene.json">Örtüşme kontrolünde</a> hiçbir ses dosyası veya beş kelimelik dizi eşleşmedi. MediaSpeech için SHA-256, diğer testler için dosya eşleşmesi kullanıldı.</p>
+<details id="fleurs">
+<summary>FLEURS-TR Fixed · dokuz açık model</summary>
+<p>FP, ikinci sıradaki modelden bir eksik olmak üzere 427 kelime hatası yaptı. Güven aralığı sıfırı içeriyor.</p>
+<div class="scroll" role="region" aria-label="743 kayıtta referans metne göre hata oranları" tabindex="0">
+<table>
+<caption>743 kayıtta referans metne göre hata oranları</caption>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">Özgün WER</th>
+<th scope="col">Düzeltilmiş WER</th>
+<th scope="col">Düzeltilmiş CER</th>
+</tr>
+</thead>
+<tbody>
+<tr class="ours"><th scope="row"><strong><code>darkem0/whisperturbo-fp</code></strong></th><td><strong>4.06%</strong></td><td><strong>3.23%</strong></td><td>0.89%</td></tr>
+<tr><th scope="row"><code>erayyapagci/balbal-v2-manas</code></th><td>4.10%</td><td>3.24%</td><td><strong>0.87%</strong></td></tr>
+<tr><th scope="row"><code>openai/whisper-large-v3-turbo</code> (base)</th><td>4.07%</td><td>3.28%</td><td>0.90%</td></tr>
+<tr><th scope="row"><code>turkmedstt/whisper-large-v3-turkish-general</code></th><td>4.17%</td><td>3.34%</td><td>1.10%</td></tr>
+<tr><th scope="row"><code>erayyapagci/balbal-v2</code></th><td>5.22%</td><td>4.38%</td><td>1.17%</td></tr>
+<tr><th scope="row"><code>mihuai/turkish-stt-66m-v2</code></th><td>5.26%</td><td>4.47%</td><td>1.28%</td></tr>
+<tr><th scope="row"><code>facebook/omniASR-LLM-7B</code></th><td>5.31%</td><td>4.48%</td><td>1.18%</td></tr>
+<tr><th scope="row"><code>atasoglu/seda-v0.2</code></th><td>6.20%</td><td>5.34%</td><td>1.60%</td></tr>
+<tr><th scope="row"><code>Qwen/Qwen3-ASR-1.7B</code></th><td>6.52%</td><td>5.75%</td><td>1.47%</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details id="massive-rtt">
+<summary>RTT ve TurkSpeak · gürültü ve sıkıştırma</summary>
+<p>FP, RTT’de TR-v7 ile de dört model arasında birinci oldu (%33,31). <a href="evidence/turkspeak-robustness-268.json">TurkSpeak testinde</a> gürültü ve sıkıştırma birlikte uygulandığında FP’nin WER değeri %4,19’dan %30,98’e yükseldi.</p>
+<div class="scroll" role="region" aria-label="TurkSpeak koşulları ve RTT görüşmeleri" tabindex="0">
+<table>
+<caption>TurkSpeak koşulları ve RTT görüşmeleri</caption>
+<thead>
+<tr>
+<th scope="col">TR-Norm WER</th>
+<th scope="col">WhisperTurbo-FP</th>
+<th scope="col">Turbo</th>
+<th scope="col">balbal-v2-manas</th>
+<th scope="col">TurkMedSTT General</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Temiz</th><td>4.19%</td><td>4.35%</td><td>3.04%</td><td>3.87%</td></tr>
+<tr><th scope="row">Opus · 8 kbps</th><td>6.16%</td><td>6.98%</td><td>4.93%</td><td>5.51%</td></tr>
+<tr><th scope="row">Gürültü · 0 dB</th><td>11.27%</td><td>11.59%</td><td>8.63%</td><td>10.35%</td></tr>
+<tr><th scope="row">0 dB + Opus · 8 kbps</th><td>30.98%</td><td>32.29%</td><td>20.05%</td><td>25.74%</td></tr>
+<tr><th scope="row">RTT Holdout</th><td>32.85%</td><td>36.62%</td><td>34.70%</td><td>33.97%</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary>Sesli komutlar ve yayın kayıtları</summary>
+<p id="massive">Speech-MASSIVE’de 1.892 onaylı komutta Turbo’dan FP’ye geçince TR-Norm WER %7,62’den %7,24’e, TR-v7 WER %11,38’den %10,68’e düştü.</p>
+<p id="mediaspeech">MediaSpeech’te eşleştirilmiş Turbo ölçümü %16,04, FP’nin sonucu %7,30 oldu. Aşağıdaki beş model arasında en düşük WER 1,55 milyar parametreli modele ait.</p><div class="scroll" role="region" aria-label="MediaSpeech · 252 kayıt" tabindex="0">
+<table>
+<caption>MediaSpeech · 252 kayıt</caption>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">TR-Norm WER</th>
+<th scope="col">TR-Norm CER</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>turkmedstt/whisper-large-v3-turkish-general</code></th><td><strong>5.73%</strong></td><td><strong>2.39%</strong></td></tr>
+<tr class="ours"><th scope="row"><strong><code>darkem0/whisperturbo-fp</code></strong></th><td>7.30%</td><td>3.03%</td></tr>
+<tr><th scope="row"><code>erayyapagci/balbal-v2-manas</code></th><td>7.78%</td><td>3.61%</td></tr>
+<tr><th scope="row"><code>erayyapagci/balbal-v2</code></th><td>9.91%</td><td>4.16%</td></tr>
+<tr><th scope="row"><code>selimc/whisper-large-v3-turbo-turkish</code></th><td>31.25%</td><td>22.27%</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<details id="domains">
+<summary>FLEURS ve MediaSpeech · ek puanlama yöntemleri</summary>
+<p><a href="evidence/global-995.json">995 kayıtta</a> Std yöntemi harfleri küçültür ve noktalama işaretlerini kaldırır.</p>
+<div class="scroll" role="region" aria-label="WER · Std / TR-v1 / TR-v2" tabindex="0">
+<table>
+<caption>WER · Std / TR-v1 / TR-v2</caption>
+<thead>
+<tr>
+<th scope="col">Model</th>
+<th scope="col">FLEURS tr_tr test (743)</th>
+<th scope="col">MediaSpeech tr dev (252)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="ours"><th scope="row"><strong>WhisperTurbo-FP</strong></th><td><strong>6.77% / 5.26% / 5.00%</strong></td><td>8.94% / 8.42% / 8.18%</td></tr>
+<tr><th scope="row">balbal-v2-manas</th><td>7.26% / 5.43% / 5.02%</td><td>12.48% / 9.42% / 9.25%</td></tr>
+<tr><th scope="row">TurkMedSTT General</th><td>9.06% / 5.44% / 5.04%</td><td><strong>7.23% / 6.87% / 6.67%</strong></td></tr>
+<tr><th scope="row">Whisper Large-v3 Turbo (base)</th><td>6.79% / 5.27% / —</td><td>24.66% / 22.14% / —</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
 
-      <h3 id="massive-rtt">Gürültü, sıkıştırma ve çok katılımcılı görüşmeler</h3>
-      <p><a href="../evidence/turkspeak-robustness-268.json">TurkSpeak-67 akustik dayanıklılık testinde</a> temiz sesteki %4,19 WER, gürültü ve Opus sıkıştırması bir araya geldiğinde %30,98’e çıktı. Toplam 268 kayıtta FP ve temel Turbo sırasıyla Balbal-v2 ile %13,15 ve %13,80, TR-v7 ile %14,08 ve %14,59 WER aldı.</p>
-      <figure><a href="assets/benchmark-robustness.png"><img src="assets/benchmark-robustness.png" width="1280" height="610" loading="lazy" alt="Dört TurkSpeak koşulunda ve RTT’de FP’nin kelime hata oranı temel Turbo’dan düşük."></a></figure>
-      <div class="scroll" role="region" aria-label="Balbal-v2 WER · her TurkSpeak koşulunda 67 kayıt, RTT’de 456 kayıt" tabindex="0">
-        <table>
-          <caption>Balbal-v2 WER · her TurkSpeak koşulunda 67 kayıt, RTT’de 456 kayıt</caption>
-          <thead><tr><th scope="col">Koşul</th><th scope="col">WhisperTurbo-FP</th><th scope="col">Temel Turbo</th><th scope="col">balbal-v2-manas</th><th scope="col">TurkMedSTT General</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Temiz</th><td>4.19%</td><td>4.35%</td><td>3.04%</td><td>3.87%</td></tr>
-            <tr><th scope="row">Opus · 8 kbps</th><td>6.16%</td><td>6.98%</td><td>4.93%</td><td>5.51%</td></tr>
-            <tr><th scope="row">Gürültü · 0 dB</th><td>11.27%</td><td>11.59%</td><td>8.63%</td><td>10.35%</td></tr>
-            <tr><th scope="row">0 dB + Opus · 8 kbps</th><td>30.98%</td><td>32.29%</td><td>20.05%</td><td>25.74%</td></tr>
-            <tr><th scope="row">RTT Holdout</th><td>32.85%</td><td>36.62%</td><td>34.70%</td><td>33.97%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p><a href="../evidence/rtt-holdout-456.json">RTT Holdout’ta</a> FP, karşılaştırılan dört açık model arasında her iki yöntemde de en düşük WER değerine ulaştı. TR-v7 ile FP %33,31, TurkMedSTT General %34,56, Manas %34,78 ve temel Turbo %37,02 aldı. Özellikle bu tür kayıtlarda adları, sayıları ve önemli ifadeleri dinleyerek kontrol edin.</p>
+<section aria-labelledby="confidence">
+<div class="kicker">03 &nbsp; / &nbsp; İstatistik</div>
+<h2 id="confidence">Hata oranları arasındaki fark ne kadar güvenilir?</h2>
+<p><a href="evidence/paired-bootstrap-10k.json">10.000 eşleştirilmiş bootstrap örneklemesinde</a> (tohum 42) MediaSpeech’te FP’nin hata oranı Turbo’dan <strong>8,74 yüzde puan</strong> düşük çıktı (%95 güven aralığı 6,25 ile 11,43). RTT’de de Turbo karşısında fark anlamlıydı.</p>
+<details>
+<summary>27 karşılaştırmanın tamamı ve %95 güven aralıkları</summary>
+<p>Δ, FP’nin WER değerinden diğer modelin WER değerinin çıkarılmasıyla elde edilen yüzde puan farkıdır. Negatif değer FP lehinedir. Aralık sıfırı içeriyorsa fark belirsizdir. Manas, <code>balbal-v2-manas</code> modelinin kısa adıdır. <code>mubench_846_fp_tr_spoken</code> satırları 846 kaydı kapsar.</p>
+<p>Eşleştirilmiş ölçümlerdeki bazı değerler ana tablodan farklı. FLEURS’te Turbo %3,56. μ-Bench TR-v7’de Manas %18,33, Turbo %74,85, turkmedstt_general %15,23. Sıralama için ana tabloyu kullanın. TurkSpeak’te FP’nin genel sonuçları, diğer modellerin yalnızca gürültü ve Opus birlikte uygulandığındaki değerleriyle eşleştirilmiş görünüyor. Bu altı satırdan genel bir üstünlük sonucu çıkarılamaz.</p>
+<div class="scroll" role="region" aria-label="Eşleştirilmiş farklar · yüzde puan" tabindex="0">
+<table class="ci">
+<caption>Eşleştirilmiş farklar · yüzde puan</caption>
+<thead>
+<tr>
+<th scope="col">Test</th>
+<th scope="col">Model</th>
+<th scope="col">Model WER</th>
+<th scope="col">Δ [%95 güven aralığı]</th>
+<th scope="col">Daha düşük WER</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">FLEURS-TR Fixed</th><td>Manas</td><td>3.24%</td><td>-0.01 [-0.40, +0.38]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">FLEURS-TR Fixed</th><td>Turbo</td><td>3.56%</td><td>-0.33 [-0.62, -0.05]</td><td>FP</td></tr>
+<tr><th scope="row">FLEURS-TR Fixed</th><td>turkmedstt_general</td><td>3.34%</td><td>-0.12 [-0.44, +0.21]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">MediaSpeech · TR-Norm</th><td>Manas</td><td>7.78%</td><td>-0.49 [-1.15, +0.17]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">MediaSpeech · TR-Norm</th><td>Turbo</td><td>16.04%</td><td>-8.74 [-11.43, -6.25]</td><td>FP</td></tr>
+<tr><th scope="row">MediaSpeech · TR-Norm</th><td>turkmedstt_general</td><td>5.73%</td><td>+1.57 [+1.01, +2.15]</td><td>Diğer model</td></tr>
+<tr><th scope="row">Speech-MASSIVE · TR-Norm</th><td>Manas</td><td>6.63%</td><td>+0.60 [+0.06, +1.13]</td><td>Diğer model</td></tr>
+<tr><th scope="row">Speech-MASSIVE · TR-Norm</th><td>Turbo</td><td>7.62%</td><td>-0.38 [-0.82, +0.05]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">Speech-MASSIVE · TR-Norm</th><td>turkmedstt_general</td><td>6.79%</td><td>+0.45 [-0.01, +0.91]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">TurkSpeak · TR-Norm</th><td>Manas</td><td>20.05%</td><td>-6.90 [-9.10, -4.69]</td><td>Eşleşme şüpheli</td></tr>
+<tr><th scope="row">TurkSpeak · TR-Norm</th><td>Turbo</td><td>32.29%</td><td>-19.14 [-22.20, -16.23]</td><td>Eşleşme şüpheli</td></tr>
+<tr><th scope="row">TurkSpeak · TR-Norm</th><td>turkmedstt_general</td><td>25.74%</td><td>-12.59 [-15.14, -10.10]</td><td>Eşleşme şüpheli</td></tr>
+<tr><th scope="row">TurkSpeak · TR-v7</th><td>Manas</td><td>21.37%</td><td>-7.28 [-9.53, -5.05]</td><td>Eşleşme şüpheli</td></tr>
+<tr><th scope="row">TurkSpeak · TR-v7</th><td>Turbo</td><td>32.77%</td><td>-18.69 [-21.75, -15.77]</td><td>Eşleşme şüpheli</td></tr>
+<tr><th scope="row">TurkSpeak · TR-v7</th><td>turkmedstt_general</td><td>27.20%</td><td>-13.11 [-15.75, -10.59]</td><td>Eşleşme şüpheli</td></tr>
+<tr><th scope="row">RTT · TR-Norm</th><td>Manas</td><td>34.70%</td><td>-1.84 [-3.18, -0.49]</td><td>FP</td></tr>
+<tr><th scope="row">RTT · TR-Norm</th><td>Turbo</td><td>36.62%</td><td>-3.76 [-5.15, -2.45]</td><td>FP</td></tr>
+<tr><th scope="row">RTT · TR-Norm</th><td>turkmedstt_general</td><td>33.97%</td><td>-1.11 [-2.36, +0.15]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">μ-Bench · TR-v7</th><td>Manas</td><td>18.33%</td><td>-0.03 [-1.53, +1.47]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">μ-Bench · TR-v7</th><td>Turbo</td><td>74.85%</td><td>-56.55 [-59.52, -53.66]</td><td>FP</td></tr>
+<tr><th scope="row">μ-Bench · TR-v7</th><td>turkmedstt_general</td><td>15.23%</td><td>+3.07 [+1.99, +4.16]</td><td>Diğer model</td></tr>
+<tr><th scope="row">μ-Bench · TR-Norm</th><td>Manas</td><td>8.55%</td><td>+1.50 [+0.65, +2.38]</td><td>Diğer model</td></tr>
+<tr><th scope="row">μ-Bench · TR-Norm</th><td>Turbo</td><td>68.13%</td><td>-58.08 [-61.09, -55.17]</td><td>FP</td></tr>
+<tr><th scope="row">μ-Bench · TR-Norm</th><td>turkmedstt_general</td><td>9.49%</td><td>+0.56 [-0.22, +1.34]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">μ-Bench · FP-Spoken</th><td>Manas</td><td>8.94%</td><td>+0.17 [-0.69, +1.03]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">μ-Bench · FP-Spoken</th><td>turkmedstt_general</td><td>9.43%</td><td>-0.32 [-1.10, +0.45]</td><td>Belirsiz</td></tr>
+<tr><th scope="row">μ-Bench · FP-Spoken</th><td>Raw Turbo</td><td>70.74%</td><td>-61.63 [-64.80, -58.51]</td><td>FP</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</section>
 
-      <h3 id="fleurs">FLEURS-TR Fixed’te bir kelimelik fark</h3>
-      <p><a href="../evidence/fleurs-tr-fixed.json">743 kayıtta</a> FP 427, Manas 428 kelime hatası yaptı. FP dokuz model arasında en düşük WER değerine, Manas ise en düşük CER değerine ulaştı. İki modelin WER farkı istatistiksel olarak anlamlı değil.</p>
-      <figure><a href="assets/benchmark-fleurs-fixed.png"><img src="assets/benchmark-fleurs-fixed.png" width="1200" height="640" loading="lazy" alt="Düzeltilmiş referanslarla dokuz açık model arasında ilk iki sırada FP (%3,23) ve Manas (%3,24) var."></a></figure>
-      <details>
-        <summary>Özgün ve düzeltilmiş referanslarla dokuz modelin sonuçları</summary>
-        <div class="scroll" role="region" aria-labelledby="fixed-caption" tabindex="0">
-        <table>
-          <caption id="fixed-caption">743 kayıtta referans metne göre hata oranları</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">Özgün WER</th><th scope="col">Düzeltilmiş WER</th><th scope="col">Düzeltilmiş CER</th></tr></thead>
-          <tbody>
-            <tr class="ours"><th scope="row">darkem0/whisperturbo-fp</th><td>4.06%</td><td>3.23%</td><td>0.89%</td></tr>
-            <tr><th scope="row">erayyapagci/balbal-v2-manas</th><td>4.10%</td><td>3.24%</td><td>0.87%</td></tr>
-            <tr><th scope="row">openai/whisper-large-v3-turbo</th><td>4.07%</td><td>3.28%</td><td>0.90%</td></tr>
-            <tr><th scope="row">turkmedstt/whisper-large-v3-turkish-general</th><td>4.17%</td><td>3.34%</td><td>1.10%</td></tr>
-            <tr><th scope="row">erayyapagci/balbal-v2</th><td>5.22%</td><td>4.38%</td><td>1.17%</td></tr>
-            <tr><th scope="row">mihuai/turkish-stt-66m-v2</th><td>5.26%</td><td>4.47%</td><td>1.28%</td></tr>
-            <tr><th scope="row">facebook/omniASR-LLM-7B</th><td>5.31%</td><td>4.48%</td><td>1.18%</td></tr>
-            <tr><th scope="row">atasoglu/seda-v0.2</th><td>6.20%</td><td>5.34%</td><td>1.60%</td></tr>
-            <tr><th scope="row">Qwen/Qwen3-ASR-1.7B</th><td>6.52%</td><td>5.75%</td><td>1.47%</td></tr>
-          </tbody>
-        </table></div>
-        <figure><a href="assets/benchmark-fleurs-full-landscape.png"><img src="assets/benchmark-fleurs-full-landscape.png" width="1280" height="680" loading="lazy" alt="Daha geniş FLEURS karşılaştırmasında Whisper large-v3 ve ticari hizmetler de var."></a><figcaption>Bu grafikte tablonun dışından ek modeller ve API’ler bulunuyor. Birincilik yalnızca yukarıdaki dokuz model için geçerlidir.</figcaption></figure>
-      </details>
-      <h3 id="massive">Speech-MASSIVE ile sesli komutlar</h3>
-      <p><a href="../evidence/speech-massive-1892.json">Onaylanmış ve metninde hata bildirilmemiş 1.892 komutta</a> temel Turbo’dan FP’ye geçildiğinde WER, Balbal-v2 ile %7,62’den %7,24’e, TR-v7 ile %11,38’den %10,68’e düştü. Manas’ın Balbal-v2 sonucu %6,63 oldu. Whisper modelleri FP16, SDPA, beş ışın, <code>length_penalty=1.0</code> ve <code>no_repeat_ngram_size=4</code> ile çalıştırıldı.</p>
+<section aria-labelledby="quickstart">
+<div class="kicker">04 &nbsp; / &nbsp; Türkçe ses örneği</div>
+<h2 id="quickstart">Hızlı başlangıç</h2>
+<p>Git ve Python 3.10 veya üzeriyle <a href="https://github.com/Darkem0/whisperturbo-fp">paketi</a> kurup <a href="../sample_tr.wav">örnek kaydı</a> yazıya dökün. Komut beş ışın kullanır. Hız testinde tek ışın kullanıldı. <a href="../quickstart.py">Bağımsız Transformers betiğini</a> de kullanabilirsiniz.</p>
+<pre><code id="commands" class="language-bash">python -m pip install git+https://github.com/Darkem0/whisperturbo-fp.git
+curl -fsSL https://huggingface.co/darkem0/whisperturbo-fp/resolve/main/sample_tr.wav -o sample_tr.wav
+whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp
+</code></pre>
+</section>
 
-      <h3 id="mediaspeech">MediaSpeech-252 ile yayın kayıtları</h3>
-      <p><a href="../evidence/mediaspeech-balbal-v2.json">Bu karşılaştırmada</a> hızlı ve Turbo modelleri arasında en düşük WER %7,30 ile FP’ye ait. 1,55 milyar parametreli, 32 kod çözücü katmanlı TurkMedSTT General %5,73 ile tüm grubun önünde.</p>
-      <div class="scroll" role="region" aria-labelledby="media-caption" tabindex="0">
-        <table>
-          <caption id="media-caption">MediaSpeech Türkçe geliştirme alt kümesinde beş modelin hata oranları</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">Balbal-v2 WER</th><th scope="col">Balbal-v2 CER</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">turkmedstt/whisper-large-v3-turkish-general</th><td>5.73%</td><td>2.39%</td></tr>
-            <tr class="ours"><th scope="row">darkem0/whisperturbo-fp</th><td>7.30%</td><td>3.03%</td></tr>
-            <tr><th scope="row">erayyapagci/balbal-v2-manas</th><td>7.78%</td><td>3.61%</td></tr>
-            <tr><th scope="row">erayyapagci/balbal-v2</th><td>9.91%</td><td>4.16%</td></tr>
-            <tr><th scope="row">selimc/whisper-large-v3-turbo-turkish</th><td>31.25%</td><td>22.27%</td></tr>
-          </tbody>
-        </table></div>
-      <details id="domains">
-        <summary>FLEURS ve MediaSpeech için ek normalleştirme yöntemleri</summary>
-        <p><a href="../evidence/global-995.json">Aynı 995 kayıtta</a> Std yöntemi harfleri küçültür ve noktalama işaretlerini kaldırır.</p>
-        <div class="scroll" role="region" aria-labelledby="global-caption" tabindex="0">
-        <table>
-          <caption id="global-caption">Normalleştirme yöntemine göre WER (Std / TR-v1 / TR-v2)</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">FLEURS (743)</th><th scope="col">MediaSpeech (252)</th></tr></thead>
-          <tbody>
-            <tr class="ours"><th scope="row">WhisperTurbo-FP</th><td>6.77% / 5.26% / 5.00%</td><td>8.94% / 8.42% / 8.18%</td></tr>
-            <tr><th scope="row">Balbal v2 Manas</th><td>7.26% / 5.43% / 5.02%</td><td>12.48% / 9.42% / 9.25%</td></tr>
-            <tr><th scope="row">TurkMedSTT General</th><td>9.06% / 5.44% / 5.04%</td><td>7.23% / 6.87% / 6.67%</td></tr>
-            <tr><th scope="row">Whisper Large-v3 Turbo (temel)</th><td>6.79% / 5.27% / —</td><td>24.66% / 22.14% / —</td></tr>
-          </tbody>
-        </table></div>
-      </details>
-      </section>
-
-      <section aria-labelledby="confidence">
-      <div class="kicker">03 &nbsp; / &nbsp; İstatistik</div>
-      <h2 id="confidence">Bu farklardan ne kadar eminiz?</h2>
-      <p class="lead">RTT’de FP’nin Manas ve temel Turbo karşısındaki üstünlüğü istatistiksel olarak anlamlı. TurkMedSTT General ile arasındaki fark için güven aralığı sıfırı içeriyor.</p>
-      <p><a href="../evidence/paired-bootstrap-10k.json">Eşleştirilmiş bootstrap hesabında</a> 10.000 yeniden örnekleme kullanıldı (tohum 42). Fark, FP’nin WER değerinden rakibin WER değeri çıkarılarak yüzde puan cinsinden hesaplandı. Negatif fark FP lehine. Köşeli parantezler %95 güven aralığını gösteriyor. Sıfırı içeren aralıklar belirsiz olarak işaretlendi. Farklar doğrudan sonuç dosyasından alındığı için yuvarlanmış oranların farkından biraz sapabilir.</p>
-      <p class="notice">Bazı rakip puanları ana tablolardan farklı. Temel Turbo için FLEURS’te %3,28 yerine %3,56, μ-Bench TR-v7’de ham modelin %41,95’ine karşılık %74,85 kullanılmış. TurkMedSTT General’ın μ-Bench TR-v7 puanı burada %15,23, ana tabloda %31,16. Bu fark, FP ile sıralamasını değiştiriyor. TurkSpeak’te FP’nin genel puanlarıyla eşleştirilen rakip değerleri yalnızca gürültü ve Opus’un birlikte uygulandığı koşulla eşleşiyor. İşaretli altı satırdan genel bir üstünlük sonucu çıkarılamaz.</p>
-      <div class="scroll" role="region" aria-label="WhisperTurbo-FP eksi rakip · 10.000 yeniden örnekleme" tabindex="0">
-        <table class="ci">
-          <caption>WhisperTurbo-FP eksi rakip · 10.000 yeniden örnekleme</caption>
-          <thead><tr><th scope="col">Test ve yöntem</th><th scope="col">Rakip</th><th scope="col">Rakip WER</th><th scope="col">Fark [%95 güven aralığı]</th><th scope="col">Sonuç</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">FLEURS-TR Fixed</th><td>balbal-v2-manas</td><td>3.24%</td><td>-0.01 [-0.40, 0.38]</td><td>Belirsiz</td></tr>
-            <tr class="win"><th scope="row">FLEURS-TR Fixed</th><td>Temel Turbo</td><td>3.56%</td><td><strong>-0.33 [-0.62, -0.05]</strong></td><td>FP önde</td></tr>
-            <tr><th scope="row">FLEURS-TR Fixed</th><td>TurkMedSTT General</td><td>3.34%</td><td>-0.12 [-0.44, 0.21]</td><td>Belirsiz</td></tr>
-            <tr><th scope="row">MediaSpeech · Balbal-v2</th><td>balbal-v2-manas</td><td>7.78%</td><td>-0.49 [-1.15, 0.17]</td><td>Belirsiz</td></tr>
-            <tr class="win"><th scope="row">MediaSpeech · Balbal-v2</th><td>Temel Turbo</td><td>16.04%</td><td><strong>-8.74 [-11.43, -6.25]</strong></td><td>FP önde</td></tr>
-            <tr><th scope="row">MediaSpeech · Balbal-v2</th><td>TurkMedSTT General</td><td>5.73%</td><td>1.57 [1.01, 2.15]</td><td>Rakip önde</td></tr>
-            <tr><th scope="row">Speech-MASSIVE · Balbal-v2</th><td>balbal-v2-manas</td><td>6.63%</td><td>0.60 [0.06, 1.13]</td><td>Rakip önde</td></tr>
-            <tr><th scope="row">Speech-MASSIVE · Balbal-v2</th><td>Temel Turbo</td><td>7.62%</td><td>-0.38 [-0.82, 0.05]</td><td>Belirsiz</td></tr>
-            <tr><th scope="row">Speech-MASSIVE · Balbal-v2</th><td>TurkMedSTT General</td><td>6.79%</td><td>0.45 [-0.01, 0.91]</td><td>Belirsiz</td></tr>
-            <tr><th scope="row">TurkSpeak · Balbal-v2</th><td>balbal-v2-manas</td><td>20.05%</td><td>-6.90 [-9.10, -4.69]</td><td>Eşleşme şüpheli</td></tr>
-            <tr><th scope="row">TurkSpeak · Balbal-v2</th><td>Temel Turbo</td><td>32.29%</td><td>-19.14 [-22.20, -16.23]</td><td>Eşleşme şüpheli</td></tr>
-            <tr><th scope="row">TurkSpeak · Balbal-v2</th><td>TurkMedSTT General</td><td>25.74%</td><td>-12.59 [-15.14, -10.10]</td><td>Eşleşme şüpheli</td></tr>
-            <tr><th scope="row">TurkSpeak · TR-v7</th><td>balbal-v2-manas</td><td>21.37%</td><td>-7.28 [-9.53, -5.05]</td><td>Eşleşme şüpheli</td></tr>
-            <tr><th scope="row">TurkSpeak · TR-v7</th><td>Temel Turbo</td><td>32.77%</td><td>-18.69 [-21.75, -15.77]</td><td>Eşleşme şüpheli</td></tr>
-            <tr><th scope="row">TurkSpeak · TR-v7</th><td>TurkMedSTT General</td><td>27.20%</td><td>-13.11 [-15.75, -10.59]</td><td>Eşleşme şüpheli</td></tr>
-            <tr class="win"><th scope="row">RTT · Balbal-v2</th><td>balbal-v2-manas</td><td>34.70%</td><td><strong>-1.84 [-3.18, -0.49]</strong></td><td>FP önde</td></tr>
-            <tr class="win"><th scope="row">RTT · Balbal-v2</th><td>Temel Turbo</td><td>36.62%</td><td><strong>-3.76 [-5.15, -2.45]</strong></td><td>FP önde</td></tr>
-            <tr><th scope="row">RTT · Balbal-v2</th><td>TurkMedSTT General</td><td>33.97%</td><td>-1.11 [-2.36, 0.15]</td><td>Belirsiz</td></tr>
-            <tr><th scope="row">μ-Bench · TR-v7</th><td>balbal-v2-manas</td><td>18.33%</td><td>-0.03 [-1.53, 1.47]</td><td>Belirsiz</td></tr>
-            <tr class="win"><th scope="row">μ-Bench · TR-v7</th><td>Temel Turbo</td><td>74.85%</td><td><strong>-56.55 [-59.52, -53.66]</strong></td><td>FP önde</td></tr>
-            <tr><th scope="row">μ-Bench · TR-v7</th><td>TurkMedSTT General</td><td>15.23%</td><td>3.07 [1.99, 4.16]</td><td>Rakip önde</td></tr>
-            <tr><th scope="row">μ-Bench · Balbal-v2</th><td>balbal-v2-manas</td><td>8.55%</td><td>1.50 [0.65, 2.38]</td><td>Rakip önde</td></tr>
-            <tr class="win"><th scope="row">μ-Bench · Balbal-v2</th><td>Temel Turbo</td><td>68.13%</td><td><strong>-58.08 [-61.09, -55.17]</strong></td><td>FP önde</td></tr>
-            <tr><th scope="row">μ-Bench · Balbal-v2</th><td>TurkMedSTT General</td><td>9.49%</td><td>0.56 [-0.22, 1.34]</td><td>Belirsiz</td></tr>
-          </tbody>
-        </table>
-      </div>
-      </section>
-
-      <section aria-labelledby="serving">
-      <div class="kicker">04 &nbsp; / &nbsp; Çalıştırma</div>
-      <h2 id="serving">Donanım ve sayısal hassasiyet</h2>
-      <p class="lead">Yaklaşık 809 milyon parametreli Turbo, 32 kodlayıcı katmanını korur. Model, her yeni metin parçasını üretirken dört kod çözücü katmanı kullanır. Bu sayı large-v3’te 32’dir.</p>
-      <p>GPU aynı anda birden fazla ses parçasını işleyebilir. Grup büyüdükçe önbellek gereksinimi artar. Aşağıda RTX 5070 Ti hız ölçümleriyle tek kayıtlık CPU kontrolleri dışındaki seçenekler kurulum önerisidir.</p>
-      <div class="scroll" role="region" aria-label="Ölçülen ayarlar ve diğer cihazlar için başlangıç önerileri" tabindex="0">
+<section aria-labelledby="serving">
+<div class="kicker">05 &nbsp; / &nbsp; Dağıtım</div>
+<h2 id="serving">Model dosyaları ve donanım</h2>
+<h3 id="formats">Hazır model formatları</h3>
+<div class="scroll" role="region" aria-label="Ağırlık dosyaları ve doğrulama kayıtları" tabindex="0">
+<table class="formats">
+<caption>Ağırlık dosyaları ve doğrulama kayıtları</caption>
+<thead>
+<tr>
+<th scope="col">Dosya veya klasör</th>
+<th scope="col">Hedef</th>
+<th scope="col">Boyut</th>
+<th scope="col">Ölçüm</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row"><code>model.safetensors</code></th><td>FP16 · Transformers</td><td>1.62 GB</td><td><a href="evidence/throughput-5070ti.json">RTX 5070 Ti</a></td></tr>
+<tr><th scope="row"><code>formats/ct2-fp16</code></th><td>FP16 · faster-whisper</td><td>1.62 GB</td><td><a href="evidence/ct2-fp16-smoke.json">CPU float32 · 10.61 s</a></td></tr>
+<tr><th scope="row"><code>formats/ct2-int8-float16</code></th><td>INT8-FP16 · GPU Tensor Cores</td><td>~814 MB</td><td><a href="evidence/ct2-int8-float16-smoke.json">CPU int8 · 4.556 s</a></td></tr>
+<tr><th scope="row"><code>formats/ct2-int8</code></th><td>INT8 · CPU</td><td>814 MB</td><td><a href="evidence/ct2-int8-smoke.json">CPU int8 · 3.981 s</a></td></tr>
+<tr><th scope="row"><code>formats/ggml/ggml-model.bin</code></th><td>GGML · whisper.cpp</td><td>1.62 GB</td><td><a href="evidence/ggml-smoke.json">CPU · 7.647 s</a></td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="evidence/weight-sha256.txt">SHA-256 listesinde</a> iki INT8 dosyasının özeti aynı. Uyumlu NVIDIA GPU’larda <code>int8_float16</code> seçin. Dönüştürülen dört sürüm de <strong>CPU’da</strong> <a href="../sample_tr.txt">örnek kayıtla</a> doğrulandı. Tablodaki CPU süreleri tek kayda ait. GPU hız testi Transformers ile yapıldı.</p>
+<h3>Dışa aktarma betikleri</h3>
+<p>Aşağıda anlatıldığı gibi <code>model/</code> klasörünü hazırlayın ve <a href="../integration-kit/formats/README.md">gerekli araçları</a> kurun. <code>integration-kit/formats/recipes/</code> altındaki betikler bu beş biçimi yerel olarak oluşturur.</p>
+<div class="scroll" role="region" aria-label="Dönüşüm için hedefinize uygun komutu seçin" tabindex="0">
+<table class="formats">
+<caption>Dönüşüm için hedefinize uygun komutu seçin</caption>
+<thead>
+<tr>
+<th scope="col">Hedef</th>
+<th scope="col">Betik</th>
+<th scope="col">Paket kökünde çalıştırın</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">ONNX</th><td><a href="../integration-kit/formats/recipes/export-onnx.sh">export-onnx.sh</a></td><td><code>bash formats/recipes/export-onnx.sh</code></td></tr>
+<tr><th scope="row">WebGPU / Transformers.js</th><td><a href="../integration-kit/formats/recipes/export-webgpu.sh">export-webgpu.sh</a></td><td><code>bash formats/recipes/export-webgpu.sh</code></td></tr>
+<tr><th scope="row">Apple MLX</th><td><a href="../integration-kit/formats/recipes/convert-mlx.sh">convert-mlx.sh</a></td><td><code>bash formats/recipes/convert-mlx.sh model formats/mlx-fp16 /path/to/mlx-examples</code></td></tr>
+<tr><th scope="row">WhisperKit / Core ML</th><td><a href="../integration-kit/formats/recipes/convert-whisperkit.sh">convert-whisperkit.sh</a></td><td><code>bash formats/recipes/convert-whisperkit.sh model formats/whisperkit</code></td></tr>
+<tr><th scope="row">OpenVINO</th><td><a href="../integration-kit/formats/recipes/export-openvino.sh">export-openvino.sh</a></td><td><code>bash formats/recipes/export-openvino.sh</code></td></tr>
+</tbody>
+</table>
+</div>
+<details>
+<summary>Donanım ve sayısal hassasiyet önerileri</summary>
+<div class="scroll" role="region" aria-label="Ölçülen ayarlar ve diğer cihazlar için başlangıç önerileri" tabindex="0">
         <table class="formats">
           <caption>Ölçülen ayarlar ve diğer cihazlar için başlangıç önerileri</caption>
           <thead><tr><th scope="col">Donanım</th><th scope="col">Çalışma ortamı</th><th scope="col">Ölçüm veya öneri</th></tr></thead>
@@ -404,64 +575,287 @@
           </tbody>
         </table>
       </div>
-      <figure><a href="assets/serving_stack_light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/serving_stack_dark.png"><img src="assets/serving_stack_light.png" width="1280" height="420" loading="lazy" alt="GPU, CPU ve masaüstünde çalıştırma seçenekleri ve uygulama bağlantıları."></picture></a></figure>
-      <h3 id="formats">Model formatları</h3>
-      <div class="scroll" role="region" aria-labelledby="formats-caption" tabindex="0">
-        <table class="formats">
-          <caption id="formats-caption">Ağırlık dosyaları ve doğrulama kayıtları</caption>
-          <thead><tr><th scope="col">Format</th><th scope="col">Çalışma ortamı</th><th scope="col">Boyut</th><th scope="col">Kontrol</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Safetensors FP16</th><td>Transformers</td><td>1.62 GB</td><td><a href="../release.json">SHA-256</a></td></tr>
-            <tr><th scope="row">CTranslate2 FP16</th><td>faster-whisper</td><td>1.62 GB</td><td><a href="../evidence/ct2-fp16-smoke.json">CPU (float32) · 10.61 s</a></td></tr>
-            <tr><th scope="row">CTranslate2 INT8</th><td>faster-whisper</td><td>814 MB</td><td><a href="../evidence/ct2-int8-smoke.json">CPU (int8) · 3.981 s</a></td></tr>
-            <tr><th scope="row">GGML</th><td>whisper.cpp</td><td>1.62 GB</td><td><a href="../evidence/ggml-smoke.json">CPU · 7.647 s</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Üç dönüştürülmüş sürüm de <a href="#sample">örnek kaydın metniyle</a> birebir eşleşti. CPU süreleri yalnızca bu kayda aittir. Boyutlar ondalık birimlerle yuvarlandı.</p>
-      <p><a href="../evidence/weight-sha256.txt">Dosya adları ve SHA-256 değerleri</a> · <a href="https://huggingface.co/darkem0/whisperturbo-fp/tree/main">Hugging Face model dosyaları</a></p>
-      <p><a href="../downloads/whisperturbo-fp-one-click.zip" download>Entegrasyon paketini indir (ZIP)</a> · Paket yerel API kurulumu, Obsidian eklentisi ve dönüştürme betiklerini içerir. Model ağırlıklarını ayrıca indirin. Docker sunucusunu kullanacaksanız Obsidian eklentisinin <a href="../integration-kit/obsidian-whisperturbo-fp/main.js"><code>main.js</code></a> dosyasındaki <code>model</code> değerini <code>whisper-large-v3-turbo-turkish</code> olarak değiştirin.</p>
-      <details>
-        <summary>Yerel API, Python ve dönüştürülmüş ağırlıklarla çalıştırma</summary>
-        <dl class="routes">
-          <div>
-            <dt>Transformers</dt>
-            <dd>Python’da <code>transformers</code> ile <code>darkem0/whisperturbo-fp</code> modelini yükleyin. <a href="../quickstart.py">Örnek betik</a> dili <code>tr</code>, görevi <code>transcribe</code> olarak ayarlar.</dd>
-          </div>
-          <div>
-            <dt>Docker · <code>server.py</code></dt>
-            <dd>Entegrasyon paketinde <code>model/</code> dizinine Transformers dosyalarını yerleştirin. <a href="../integration-kit/deploy/README.md">Docker Compose ile</a> yerel CPU sunucusunu başlatın. <a href="../integration-kit/deploy/server.py">API</a>, <code>POST /v1/audio/transcriptions</code> isteklerinde <code>whisper-large-v3-turbo-turkish</code> kimliğini kullanır.</dd>
-          </div>
-          <div>
-            <dt>vLLM</dt>
-            <dd>Whisper desteği olan bir kurulumda <code>vllm serve darkem0/whisperturbo-fp</code> komutunu deneyin. Bu sürüm için vLLM hız ölçümü yok.</dd>
-          </div>
-          <div>
-            <dt>faster-whisper · CT2</dt>
-            <dd>CTranslate2 model dizinini <code>WhisperModel</code> sınıfına verin. FP16 ve INT8 sürümlerinin <a href="#formats">CPU kontrol sonuçlarını</a> karşılaştırın.</dd>
-          </div>
-          <div>
-            <dt>whisper.cpp · GGML</dt>
-            <dd>GGML dosyasıyla örneği çalıştırın. <code>whisper-cli -m formats/ggml/ggml-model.bin -f sample_tr.wav -l tr</code></dd>
-          </div></dl>
-        <p><a href="../integration-kit/formats/README.md">MLX, WhisperKit, ONNX ve OpenVINO dönüşümleri</a></p>
-      </details>
-      </section>
+</details>
+</section>
 
-      <section aria-labelledby="quickstart">
-      <div class="kicker">05 &nbsp; / &nbsp; Türkçe ses örneği</div>
-      <h2 id="quickstart">Hızlı başlangıç</h2>
-      <div class="card">
-        <p><a href="sample_tr.wav" download>sample_tr.wav</a> dosyasını kaydedin. Python ortamınızda aynı klasörden şu komutları çalıştırın.</p>
-        <pre><code id="commands">python -m pip install git+https://github.com/Darkem0/whisperturbo-fp.git
-whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp</code></pre>
-        <div class="actions">
-          <button class="button" type="button" id="copy" hidden>Komutları kopyala</button>
-          <a href="https://huggingface.co/darkem0/whisperturbo-fp#transformers">Transformers ile Python örneği</a>
-        </div>
-        <div role="status" id="feedback"></div>
-      </div>
-      </section>
+<section aria-labelledby="integrations">
+<div class="kicker">06 &nbsp; / &nbsp; Yerel kullanım</div>
+<h2 id="integrations">Uygulama entegrasyonları</h2>
+<p class="lead">19 kurulum örneğinden ihtiyacınıza uygun olanı açıp komutları kopyalayın.</p>
+<p><a href="../downloads/whisperturbo-fp-one-click.zip">Entegrasyon paketini</a> yeni bir klasöre çıkarın ve örnekleri bu klasörden çalıştırın. ZIP dosyasında <code>demo/sample_tr.wav</code>, betikler ve uygulama ayarları var. Ağırlıkları ayrıca indirin. Farklı çalışma ortamları için ayrı Python ortamları kullanın. Ölçüm yapılan seçenekler yukarıdaki tabloda yer alıyor.</p>
+<h3>Ağırlıkları hazırlayın</h3>
+<p>Yerel zaman damgaları, Docker ve dışa aktarma betikleri için Transformers dosyalarını indirin.</p>
+<pre><code class="language-bash">python -m pip install -U huggingface_hub
+hf download darkem0/whisperturbo-fp --local-dir model \
+  model.safetensors config.json generation_config.json preprocessor_config.json \
+  tokenizer.json tokenizer_config.json special_tokens_map.json added_tokens.json \
+  normalizer.json merges.txt vocab.json
+</code></pre>
+<p>CT2 veya GGML için önce yukarıdaki Hub aracını kurun ve <a href="https://huggingface.co/darkem0/whisperturbo-fp/tree/main">model dosyalarını</a> tablodaki yollara yerleştirin. CT2 klasörlerinin içeriğini koruyun. Hub komutlarından ihtiyacınıza uygun olanı seçin.</p>
+<pre><code class="language-bash">hf download darkem0/whisperturbo-fp --include 'formats/ct2-fp16/*' --local-dir .
+hf download darkem0/whisperturbo-fp --include 'formats/ct2-int8-float16/*' --local-dir .
+hf download darkem0/whisperturbo-fp --include 'formats/ct2-int8/*' --local-dir .
+hf download darkem0/whisperturbo-fp formats/ggml/ggml-model.bin --local-dir .
+</code></pre>
+<h3>Ses tanıma ve sunucu kurulumu</h3>
+<details>
+<summary>Python / CLI</summary>
+<p>Hızlı başlangıçtaki paketi kurduktan sonra komut satırını veya Python arayüzünü kullanın.</p>
+<pre><code class="language-bash">whisperturbo-fp demo/sample_tr.wav --model darkem0/whisperturbo-fp --json
+</code></pre>
+<pre><code class="language-python">from whisperturbo_fp import WhisperTurboFP
+
+asr = WhisperTurboFP(&quot;darkem0/whisperturbo-fp&quot;)
+print(asr.transcribe(&quot;demo/sample_tr.wav&quot;))
+</code></pre>
+</details>
+<details>
+<summary>Python · yerel zaman damgaları</summary>
+<p>FFmpeg kurun. <a href="../integration-kit/scripts/transcribe.py">Yerel betik</a> zaman damgalı JSON üretir.</p>
+<pre><code class="language-bash">python -m pip install torch transformers==4.57.6 faster-whisper==1.2.1
+python scripts/transcribe.py demo/sample_tr.wav --timestamps
+</code></pre>
+</details>
+<details>
+<summary>Transformers</summary>
+<p>FFmpeg kuruluysa model ve işlemciyi doğrudan Hub üzerinden yükleyebilirsiniz.</p>
+<pre><code class="language-bash">python -m pip install torch transformers==4.57.6
+</code></pre>
+<pre><code class="language-python">import torch
+from transformers import pipeline
+
+asr = pipeline(&quot;automatic-speech-recognition&quot;, model=&quot;darkem0/whisperturbo-fp&quot;,
+               device=0 if torch.cuda.is_available() else -1,
+               dtype=torch.float16 if torch.cuda.is_available() else torch.float32)
+options = {&quot;language&quot;: &quot;tr&quot;, &quot;task&quot;: &quot;transcribe&quot;, &quot;num_beams&quot;: 5}
+print(asr(&quot;demo/sample_tr.wav&quot;, generate_kwargs=options)[&quot;text&quot;])
+</code></pre>
+</details>
+<details>
+<summary>faster-whisper · FP16 / INT8-FP16 / INT8</summary>
+<p>İndirdiğiniz CT2 klasörüne göre <code>mode</code> için <code>fp16</code>, <code>int8-float16</code> veya <code>int8</code> seçin.</p>
+<pre><code class="language-bash">python -m pip install faster-whisper
+</code></pre>
+<pre><code class="language-python">from faster_whisper import WhisperModel
+
+mode = &quot;int8&quot;
+device, compute = {
+    &quot;fp16&quot;: (&quot;cuda&quot;, &quot;float16&quot;),
+    &quot;int8-float16&quot;: (&quot;cuda&quot;, &quot;int8_float16&quot;),
+    &quot;int8&quot;: (&quot;cpu&quot;, &quot;int8&quot;),
+}[mode]
+model = WhisperModel(f&quot;formats/ct2-{mode}&quot;, device=device, compute_type=compute)
+segments, _ = model.transcribe(&quot;demo/sample_tr.wav&quot;, language=&quot;tr&quot;)
+print(&quot; &quot;.join(segment.text.strip() for segment in segments))
+</code></pre>
+</details>
+<details>
+<summary>WhisperX · konuşmacı ayrımı (diarization)</summary>
+<p>CT2 FP16 ve FFmpeg gerekir. Konuşmacı ayrımı modeline erişimi olan <code>HF_TOKEN</code> değerini ortamda tanımlayın. Hizalama ve konuşmacı ayrımı ayrı modeller indirir.</p>
+<pre><code class="language-bash">python -m pip install whisperx
+python docs/integrations/whisperx-diarize.py demo/sample_tr.wav --align --diarize
+</code></pre>
+</details>
+<details>
+<summary>whisper.cpp · GGML</summary>
+<p>Turbo destekli bir sürümde <code>whisper-cli</code> komutunu çalıştırın.</p>
+<pre><code class="language-bash">whisper-cli -m formats/ggml/ggml-model.bin -f demo/sample_tr.wav -l tr
+</code></pre>
+</details>
+<details>
+<summary>vLLM</summary>
+<p>Whisper destekli vLLM sürümü kullanın. İsteği ikinci bir terminalden gönderin.</p>
+<pre><code class="language-bash">vllm serve darkem0/whisperturbo-fp --host 127.0.0.1 --served-model-name whisperturbo-fp
+</code></pre>
+<pre><code class="language-bash">curl -fsS http://127.0.0.1:8000/v1/audio/transcriptions \
+  -F file=@demo/sample_tr.wav -F model=whisperturbo-fp -F language=tr
+</code></pre>
+</details>
+<details>
+<summary>Docker · OpenAI uyumlu API</summary>
+<p>Önce 8000 numaralı portu boşaltın. <a href="../integration-kit/deploy/server.py">CPU sunucusu</a> modeli <code>model/</code> dizininden okur ve en fazla 50 MiB boyutunda Türkçe kayıt kabul eder.</p>
+<pre><code class="language-bash">docker compose -f deploy/compose.yml up --build -d
+curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/v1/audio/transcriptions \
+  -F file=@demo/sample_tr.wav -F model=whisper-large-v3-turbo-turkish -F language=tr
+</code></pre>
+</details>
+<h3>Masaüstü uygulamaları ve asistanlar</h3>
+<p>HTTP istemcileri için yukarıdaki Docker hizmetini başlatın. Yerel model kimliği <code>whisper-large-v3-turbo-turkish</code>.</p>
+<details>
+<summary>OpenWhispr</summary>
+<p>Özel OpenAI ses tanıma uç noktası destekleyen sürümlerde bu değerleri girin.</p>
+<pre><code class="language-text">Base URL = http://127.0.0.1:8000/v1
+Model = whisper-large-v3-turbo-turkish
+Language = tr
+API key = local
+</code></pre>
+</details>
+<details>
+<summary>Handy</summary>
+<p>Özel model ekleyebiliyorsanız yerel GGML dosyasını seçip dikte kısayolunu atayın.</p>
+<pre><code class="language-text">Engine = Whisper
+Model = formats/ggml/ggml-model.bin
+Language = Turkish
+</code></pre>
+</details>
+<details>
+<summary>Obsidian Voice Notes</summary>
+<p><code>VAULT</code> için kasa yolunu girin. Komut <a href="../integration-kit/obsidian-whisperturbo-fp/main.js">eklentiyi</a> Docker model kimliğiyle yeni bir klasöre kurar. Topluluk eklentilerinden etkinleştirin. Kaydı başlatıp durdurmak için mikrofonu kullanın.</p>
+<pre><code class="language-bash">VAULT=&quot;/path/to/vault&quot;
+plugin=obsidian-whisperturbo-fp
+dest=&quot;$VAULT/.obsidian/plugins/$plugin&quot;
+mkdir -p &quot;$VAULT/.obsidian/plugins&quot; &amp;&amp; mkdir &quot;$dest&quot; &amp;&amp;
+cp &quot;$plugin/manifest.json&quot; &quot;$dest/&quot; &amp;&amp;
+sed 's|darkem0/whisperturbo-fp|whisper-large-v3-turbo-turkish|g' &quot;$plugin/main.js&quot; &gt; &quot;$dest/main.js&quot;
+</code></pre>
+</details>
+<details>
+<summary>Claude / Cursor / OpenCode · MCP</summary>
+<p>Sanal ortamda kurun. İstemcinize uygun JSON ayarını yapılandırmaya ekleyin. Mutlak yolları düzenleyin, <code>WHISPER_AUDIO_DIR</code> için yalnızca ses klasörünü seçin ve <code>transcribe_turkish</code> aracına göreli yol verin.</p>
+<pre><code class="language-bash">python -m pip install -r docs/integrations/requirements-mcp.txt
+</code></pre>
+<p><strong>Claude / Cursor</strong></p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;whisper-tr-turbo&quot;: {
+      &quot;command&quot;: &quot;/absolute/path/to/venv/bin/python&quot;,
+      &quot;args&quot;: [&quot;/absolute/path/to/docs/integrations/mcp-stt-server.py&quot;],
+      &quot;env&quot;: {
+        &quot;WHISPER_AUDIO_DIR&quot;: &quot;/absolute/path/to/allowed/audio&quot;,
+        &quot;WHISPER_API_BASE&quot;: &quot;http://127.0.0.1:8000/v1&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p><strong>OpenCode</strong></p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;mcp&quot;: {
+    &quot;whisper-tr-turbo&quot;: {
+      &quot;type&quot;: &quot;local&quot;,
+      &quot;command&quot;: [&quot;/absolute/path/to/venv/bin/python&quot;, &quot;/absolute/path/to/docs/integrations/mcp-stt-server.py&quot;],
+      &quot;environment&quot;: {
+        &quot;WHISPER_AUDIO_DIR&quot;: &quot;/absolute/path/to/allowed/audio&quot;,
+        &quot;WHISPER_API_BASE&quot;: &quot;http://127.0.0.1:8000/v1&quot;
+      },
+      &quot;enabled&quot;: true
+    }
+  }
+}
+</code></pre>
+</details>
+<details>
+<summary>OBS Studio · LocalVocal</summary>
+<p>Mikrofona LocalVocal filtresini ekleyin. Çıktıyı bir metin kaynağına yönlendirin.</p>
+<pre><code class="language-text">External model file = formats/ggml/ggml-model.bin
+Language = Turkish
+Task = Transcribe
+</code></pre>
+</details>
+<details>
+<summary>Home Assistant · Wyoming</summary>
+<p>CT2 FP16 kullanın. Aynı ana makine ağındaki Home Assistant’a Wyoming Protocol hizmetini <code>127.0.0.1:10300</code> üzerinden ekleyin ve Assist’te Türkçe ses tanımayı seçin.</p>
+<pre><code class="language-bash">docker compose -f docs/integrations/home-assistant-wyoming.yml up -d
+</code></pre>
+</details>
+<h3>Ses işleme ve API istemcileri</h3>
+<details>
+<summary>LiveKit</summary>
+<p>LiveKit çalışanı başladıktan sonra kullanın. <a href="../integration-kit/docs/integrations/livekit-agent-tr.py">Bağdaştırıcı</a> her konuşma sırasını ayrı gönderir.</p>
+<pre><code class="language-bash">python -m pip install 'livekit-agents[openai,silero]'
+</code></pre>
+<pre><code class="language-python">from livekit.plugins import openai
+
+
+def build_turkish_stt(base_url: str = &quot;http://127.0.0.1:8000/v1&quot;) -&gt; openai.STT:
+    return openai.STT(
+        base_url=base_url,
+        api_key=&quot;local&quot;,
+        language=&quot;tr&quot;,
+        model=&quot;whisper-large-v3-turbo-turkish&quot;,
+    )
+
+from livekit.agents import AgentSession
+from livekit.plugins import silero
+
+session = AgentSession(stt=build_turkish_stt(), vad=silero.VAD.load())
+</code></pre>
+</details>
+<details>
+<summary>Pipecat</summary>
+<p><code>stt</code> bileşenini konuşma algılayıcısından sonra ekleyin. <a href="../integration-kit/docs/integrations/pipecat-whisper-tr.py">Bağdaştırıcı</a> her konuşma sırasını ayrı gönderir.</p>
+<pre><code class="language-bash">python -m pip install 'pipecat-ai[openai]'
+</code></pre>
+<pre><code class="language-python">from pipecat.services.openai.stt import OpenAISTTService
+from pipecat.transcriptions.language import Language
+
+
+def build_turkish_stt(base_url: str = &quot;http://127.0.0.1:8000/v1&quot;) -&gt; OpenAISTTService:
+    return OpenAISTTService(
+        base_url=base_url,
+        api_key=&quot;local&quot;,
+        settings=OpenAISTTService.Settings(model=&quot;whisper-large-v3-turbo-turkish&quot;, language=Language.TR),
+    )
+
+stt = build_turkish_stt()
+</code></pre>
+</details>
+<details>
+<summary>Open WebUI</summary>
+<p>Bu ortam ayarları için <code>whisper-tr</code> ile aynı Compose ağını kullanın. Yönetim panelinde kayıtlı ses ayarlarını kontrol edin.</p>
+<pre><code class="language-dotenv">AUDIO_STT_ENGINE=openai
+AUDIO_STT_OPENAI_API_BASE_URL=http://whisper-tr:8000/v1
+AUDIO_STT_OPENAI_API_KEY=local
+AUDIO_STT_OPENAI_API_REQUEST_FORMAT=multipart
+AUDIO_STT_MODEL=whisper-large-v3-turbo-turkish
+</code></pre>
+</details>
+<details>
+<summary>Node.js · OpenAI SDK</summary>
+<p><code>transcribe.mjs</code> olarak kaydedip <code>node transcribe.mjs</code> çalıştırın. <a href="../integration-kit/docs/integrations/nodejs-openai-sdk.mjs">Paketteki örnek</a> doğrudan fetch kullanır.</p>
+<pre><code class="language-bash">npm install openai
+</code></pre>
+<pre><code class="language-js">import OpenAI from &quot;openai&quot;;
+import { createReadStream } from &quot;node:fs&quot;;
+
+const client = new OpenAI({ baseURL: &quot;http://127.0.0.1:8000/v1&quot;, apiKey: &quot;local&quot; });
+const result = await client.audio.transcriptions.create({
+  file: createReadStream(&quot;demo/sample_tr.wav&quot;),
+  model: &quot;whisper-large-v3-turbo-turkish&quot;, language: &quot;tr&quot;
+});
+console.log(result.text);
+</code></pre>
+</details>
+<details>
+<summary>C# · OpenAI SDK</summary>
+<p>Aşağıdaki kodu <code>SttClient/Program.cs</code> dosyasına kaydedin. Paket kökünde <code>dotnet run --project SttClient</code> çalıştırın. <a href="../integration-kit/docs/integrations/Program.cs">Paketteki örnek</a> HttpClient kullanır.</p>
+<pre><code class="language-bash">dotnet new console -o SttClient
+dotnet add SttClient package OpenAI
+</code></pre>
+<pre><code class="language-csharp">using System.ClientModel;
+using OpenAI;
+using OpenAI.Audio;
+
+var client = new OpenAIClient(new ApiKeyCredential(&quot;local&quot;),
+    new OpenAIClientOptions { Endpoint = new Uri(&quot;http://127.0.0.1:8000/v1&quot;) });
+var audio = client.GetAudioClient(&quot;whisper-large-v3-turbo-turkish&quot;);
+AudioTranscription result = audio.TranscribeAudio(&quot;demo/sample_tr.wav&quot;,
+    new AudioTranscriptionOptions { Language = &quot;tr&quot; });
+Console.WriteLine(result.Text);
+</code></pre>
+</details>
+</section>
+
+<section aria-labelledby="faq">
+<div class="kicker">07 &nbsp; / &nbsp; Türkçe</div>
+<h2 id="faq">Sık sorulan sorular</h2>
+<p><strong>WhisperTurbo-FP’nin OpenAI Whisper Large-v3 Turbo ve Large-v3’ten farkı nedir?</strong></p>
+<p>WhisperTurbo-FP, Turbo ile aynı 809 milyon parametreli mimariyi kullanır (32 kodlayıcı, 4 kod çözücü katmanı). Transformers’ta Türkçe için model ve işlemci kimliğini değiştirmeniz yeterli. Turbo’ya göre kelime hata oranı MediaSpeech’te <strong>%54,5</strong> (%16,04 → %7,30), μ-Bench TR-v7’de <strong>%56,4</strong> (%41,95 → %18,30) düştü.</p>
+<p>RTX 5070 Ti’da FP’nin tepe hızı <strong>553,78×</strong> oldu. Tepe hızları karşılaştırıldığında FP, 1,55 milyar parametreli Large-v3’ten <strong>2,8 kat</strong> daha hızlı çalıştı ve yaklaşık yarısı kadar ekran kartı belleği kullandı (3,14 GiB ve 5,98 GiB). Grup boyutları farklıydı.</p>
+<p><strong>Kendi kaydımı nasıl yazıya dökerim?</strong></p>
+<p>Kısa, 16 kHz tek kanallı bir WAV dosyası için hızlı başlangıçtaki <code>sample_tr.wav</code> yolunu değiştirin. Uzun kayıtlar için yerel zaman damgaları örneğini kullanın. Özellikle gürültülü görüşmelerde isimleri ve sayıları ses kaydıyla karşılaştırın.</p>
+</section>
     </main>
 
     <footer class="bar">
@@ -484,25 +878,24 @@ whisperturbo-fp sample_tr.wav --model darkem0/whisperturbo-fp</code></pre>
     profile.addEventListener('change', updateEstimate);
     updateEstimate();
     document.getElementById('estimate').hidden = false;
-    document.querySelectorAll('figure picture').forEach(picture => {
-      const image = picture.querySelector('img');
-      const syncLink = () => { picture.parentElement.href = image.currentSrc || image.src; };
-      image.addEventListener('load', syncLink);
-      syncLink();
-    });
 
-    const copy = document.getElementById('copy');
-    const feedback = document.getElementById('feedback');
     if (navigator.clipboard?.writeText) {
-      copy.hidden = false;
-      copy.addEventListener('click', async () => {
-        feedback.textContent = '';
-        try {
-          await navigator.clipboard.writeText(document.getElementById('commands').textContent);
-          feedback.textContent = 'Komutlar kopyalandı.';
-        } catch {
-          feedback.textContent = 'Kopyalama başarısız oldu. Komutları seçip elle kopyalayın.';
-        }
+      document.querySelectorAll('pre > code').forEach(code => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button copy';
+        button.textContent = 'Kopyala';
+        button.setAttribute('aria-live', 'polite');
+        code.parentElement.before(button);
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent);
+            button.textContent = 'Kopyalandı';
+          } catch {
+            button.textContent = 'Metni seçip elle kopyalayın';
+          }
+          setTimeout(() => { button.textContent = 'Kopyala'; }, 2500);
+        });
       });
     }
   </script>

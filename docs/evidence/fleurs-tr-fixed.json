@@ -1,0 +1,61 @@
+{
+  "benchmark": "erayyapagci/fleurs-tr-fixed",
+  "clips": 743,
+  "scorer": "score_fleurs_fixed.py (balbal-normalizer + alternate spellings)",
+  "models": {
+    "darkem0/whisperturbo-fp": {
+      "wer_orig": 4.06,
+      "wer_fixed": 3.23,
+      "cer_fixed": 0.89,
+      "word_errors_fixed": 427
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "wer_orig": 4.1,
+      "wer_fixed": 3.24,
+      "cer_fixed": 0.87,
+      "word_errors_fixed": 428
+    },
+    "openai/whisper-large-v3-turbo": {
+      "wer_orig": 4.07,
+      "wer_fixed": 3.28,
+      "cer_fixed": 0.9,
+      "source": "erayyapagci/fleurs-tr-fixed results.md"
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "wer_orig": 4.17,
+      "wer_fixed": 3.34,
+      "cer_fixed": 1.1,
+      "word_errors_fixed": 442
+    },
+    "erayyapagci/balbal-v2": {
+      "wer_orig": 5.22,
+      "wer_fixed": 4.38,
+      "cer_fixed": 1.17,
+      "source": "erayyapagci/fleurs-tr-fixed results.md"
+    },
+    "mihuai/turkish-stt-66m-v2": {
+      "wer_orig": 5.26,
+      "wer_fixed": 4.47,
+      "cer_fixed": 1.28,
+      "source": "erayyapagci/fleurs-tr-fixed results.md"
+    },
+    "facebook/omniASR-LLM-7B": {
+      "wer_orig": 5.31,
+      "wer_fixed": 4.48,
+      "cer_fixed": 1.18,
+      "source": "erayyapagci/fleurs-tr-fixed results.md"
+    },
+    "atasoglu/seda-v0.2": {
+      "wer_orig": 6.2,
+      "wer_fixed": 5.34,
+      "cer_fixed": 1.6,
+      "source": "erayyapagci/fleurs-tr-fixed results.md"
+    },
+    "Qwen/Qwen3-ASR-1.7B": {
+      "wer_orig": 6.52,
+      "wer_fixed": 5.75,
+      "cer_fixed": 1.47,
+      "source": "erayyapagci/fleurs-tr-fixed results.md"
+    }
+  }
+}

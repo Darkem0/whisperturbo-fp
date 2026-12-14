@@ -49,5 +49,31 @@
     "openai/whisper-large-v3-turbo (raw)": {
       "wer": 41.95
     }
+  },
+  "fp_tr_spoken": {
+    "darkem0/whisperturbo-fp": {
+      "wer": 9.11,
+      "cer": 5.08,
+      "word_errors": 572,
+      "ref_words": 6277
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "wer": 8.94,
+      "cer": 4.83,
+      "word_errors": 562,
+      "ref_words": 6283
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "wer": 9.43,
+      "cer": 4.98,
+      "word_errors": 592,
+      "ref_words": 6276
+    },
+    "openai/whisper-large-v3-turbo (raw)": {
+      "wer": 70.74,
+      "cer": 54.51,
+      "word_errors": 4439,
+      "ref_words": 6275
+    }
   }
 }

@@ -1,0 +1,9 @@
+{
+  "format": "ct2-int8-float16",
+  "quantization": "int8_float16",
+  "device": "cpu (int8)",
+  "sample_text": "Yapıları kazıyarak ya da duvar yazısı yazarak onlara saygısızlık etmeyin.",
+  "elapsed_s": 4.556,
+  "size_bytes": 814054531,
+  "sha256": "1171b4e518068cbbe9ecb5d21fb7b082051a3c699630a88c8a53d77647d1656e"
+}

@@ -1,0 +1,60 @@
+{
+  "benchmarks": [
+    "google/fleurs (tr_tr test, n=743)",
+    "ymoslem/MediaSpeech (tr dev, n=252)"
+  ],
+  "normalizers": [
+    "Std (lowercase + strip punct)",
+    "TR-v1 (tr_normalizer.py)",
+    "TR-v2 (tr_normalizer_v2.py)"
+  ],
+  "models": {
+    "darkem0/whisperturbo-fp": {
+      "fleurs_tr_test": {
+        "std_wer": 6.77,
+        "tr_v1_wer": 5.26,
+        "tr_v2_wer": 5.0
+      },
+      "mediaspeech_tr_dev": {
+        "std_wer": 8.94,
+        "tr_v1_wer": 8.42,
+        "tr_v2_wer": 8.18
+      }
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "fleurs_tr_test": {
+        "std_wer": 7.26,
+        "tr_v1_wer": 5.43,
+        "tr_v2_wer": 5.02
+      },
+      "mediaspeech_tr_dev": {
+        "std_wer": 12.48,
+        "tr_v1_wer": 9.42,
+        "tr_v2_wer": 9.25
+      }
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "fleurs_tr_test": {
+        "std_wer": 9.06,
+        "tr_v1_wer": 5.44,
+        "tr_v2_wer": 5.04
+      },
+      "mediaspeech_tr_dev": {
+        "std_wer": 7.23,
+        "tr_v1_wer": 6.87,
+        "tr_v2_wer": 6.67
+      }
+    },
+    "openai/whisper-large-v3-turbo (raw)": {
+      "fleurs_tr_test": {
+        "std_wer": 6.79,
+        "tr_v1_wer": 5.27
+      },
+      "mediaspeech_tr_dev": {
+        "std_wer": 24.66,
+        "tr_v1_wer": 22.14
+      },
+      "source": "local open_source_comparison (OPEN_SOURCE_TR_COMPARISON.json)"
+    }
+  }
+}
