@@ -1,0 +1,97 @@
+{
+  "benchmark": "FBK-MT/Speech-MASSIVE (tr-TR validation, is_validated & not is_transcript_reported)",
+  "clips": 1892,
+  "decoding": "Whisper models: FP16 + SDPA, beam=5, length_penalty=1.0, no_repeat_ngram_size=4; balbal-v2-manas: default fast + itn=True",
+  "models": {
+    "darkem0/whisperturbo-fp": {
+      "clips": 1892,
+      "tr_v7": {
+        "wer": 10.68,
+        "cer": 2.36,
+        "word_errors": 1075,
+        "ref_words": 10068
+      },
+      "balbal_v2": {
+        "wer": 7.24,
+        "cer": 2.04,
+        "word_errors": 722,
+        "ref_words": 9977
+      }
+    },
+    "openai/whisper-large-v3-turbo": {
+      "clips": 1892,
+      "tr_v7": {
+        "wer": 11.38,
+        "cer": 2.82,
+        "word_errors": 1146,
+        "ref_words": 10068
+      },
+      "balbal_v2": {
+        "wer": 7.62,
+        "cer": 2.44,
+        "word_errors": 760,
+        "ref_words": 9978
+      }
+    },
+    "turkmedstt/whisper-large-v3-turkish-general": {
+      "clips": 1892,
+      "tr_v7": {
+        "wer": 10.17,
+        "cer": 2.26,
+        "word_errors": 1024,
+        "ref_words": 10068
+      },
+      "balbal_v2": {
+        "wer": 6.79,
+        "cer": 1.98,
+        "word_errors": 678,
+        "ref_words": 9985
+      }
+    },
+    "erayyapagci/balbal-v2-manas": {
+      "clips": 1892,
+      "tr_v7": {
+        "wer": 10.22,
+        "cer": 2.44,
+        "word_errors": 1029,
+        "ref_words": 10068
+      },
+      "balbal_v2": {
+        "wer": 6.63,
+        "cer": 2.02,
+        "word_errors": 662,
+        "ref_words": 9979
+      }
+    },
+    "v46_final_soup2": {
+      "clips": 1892,
+      "tr_v7": {
+        "wer": 10.75,
+        "cer": 2.36,
+        "word_errors": 1082,
+        "ref_words": 10068
+      },
+      "balbal_v2": {
+        "wer": 7.25,
+        "cer": 2.03,
+        "word_errors": 723,
+        "ref_words": 9979
+      }
+    },
+    "v41_turbo": {
+      "clips": 1892,
+      "tr_v7": {
+        "wer": 10.67,
+        "cer": 2.35,
+        "word_errors": 1074,
+        "ref_words": 10068
+      },
+      "balbal_v2": {
+        "wer": 7.06,
+        "cer": 2.0,
+        "word_errors": 704,
+        "ref_words": 9978
+      }
+    }
+  }
+}

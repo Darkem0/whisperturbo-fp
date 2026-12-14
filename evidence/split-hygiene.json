@@ -22,6 +22,24 @@
       "name": "MU-Bench tr-TR & local Dev-2033",
       "audio_file_overlap": 0,
       "text_5gram_overlap": 0
+    },
+    {
+      "name": "FBK-MT/Speech-MASSIVE tr-TR val",
+      "clips": 1892,
+      "audio_file_overlap": 0,
+      "text_5gram_overlap": 0
+    },
+    {
+      "name": "Extra RTT Telephony Holdout",
+      "clips": 456,
+      "audio_file_overlap": 0,
+      "text_5gram_overlap": 0
+    },
+    {
+      "name": "TurkSpeak-67 Acoustic Stress Test",
+      "clips": 268,
+      "audio_file_overlap": 0,
+      "text_5gram_overlap": 0
     }
   ]
 }

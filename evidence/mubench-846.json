@@ -25,6 +25,12 @@
       "cer": 4.86,
       "word_errors": 677,
       "ref_words": 6736
+    },
+    "openai/whisper-large-v3-turbo (raw)": {
+      "wer": 68.13,
+      "cer": 51.6,
+      "word_errors": 4601,
+      "ref_words": 6753
     }
   },
   "tr_benchmark_v7": {
