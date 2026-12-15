@@ -26,7 +26,11 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir release
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir release \
+            --pattern 'SHA256SUMS' \
+            --pattern 'whisperturbo-fp-one-click.zip' \
+            --pattern 'whisperturbo_fp-*-py3-none-any.whl' \
+            --pattern 'whisperturbo_fp-*.tar.gz'
           (cd release && sha256sum --check --strict SHA256SUMS)
           mkdir dist
           version=${TAG#v}
